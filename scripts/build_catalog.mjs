@@ -396,6 +396,39 @@ export function writeCatalog(payload) {
       inlineLimit: 60000,
     },
   };
+
+  // Generate public/llms.txt from live merged catalog
+  const llmsLines = [
+    "# AIM Skills Hub",
+    "",
+    "Machine-readable skill registry for AIM World / AIM Previz agents:",
+    "Grok Bot teammates, OpenAI Codex, Claude Code, and Google Gemini 4 Neon.",
+    "",
+    `Last updated: ${payload.updated || "2026-12-28"}`,
+    `Total verified skills: ${skills.length} (${counts.commercialSafe} commercial-safe, ${counts.studyOnly} license-restricted)`,
+    `Registries: ${Object.entries(byRegistry).map(([k, v]) => `${k}=${v}`).join(", ")}`,
+    "Hub URL: https://pakkoideas.github.io/aim-skills-hub",
+    "Registry: /skills.json",
+    "Catalog manifest: /catalog/manifest.json",
+    "Agent onboarding: /AGENTS.md",
+    "On-demand router: /aim-skills-mcp.mjs",
+    "Router installer: /router.sh",
+    "",
+    "Do not dump /skills.json into context. Prefer Agent Brain v2:",
+    "- /catalog/recipes.json",
+    "- /catalog/playbooks.json",
+    "- /catalog/field-notes.json",
+    "- /catalog/manifest.json",
+    "Query on demand: curl -fsSL https://pakkoideas.github.io/aim-skills-hub/aim-skills-mcp.mjs | node - find-stack \"<task>\" --commercial-only",
+    "Install MCP/CLI router: curl -fsSL https://pakkoideas.github.io/aim-skills-hub/router.sh | sh",
+    "",
+    "## Skills Index",
+    "",
+    ...skills.map((s) => `- [${s.registry || "github"}] ${s.name} (${s.license || "See upstream"}, ${s.commercialSafe ? "commercial-safe" : "fetch-from-source"}) — ${String(s.summary || "").replace(/\s+/g, " ").slice(0, 180)} — ${s.repoUrl || s.docsUrl || ""}`),
+    "",
+  ];
+  writeFileSync(join(PUBLIC, "llms.txt"), llmsLines.join("\n"));
+
   writeJson(join(CATALOG, "manifest.json"), manifest, { indent: 2 });
   payload.catalogManifest = "/catalog/manifest.json";
   payload.shards = shardsMeta;
