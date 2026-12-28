@@ -1,0 +1,430 @@
+{
+  "updated": "2026-12-28",
+  "count": 31,
+  "playbooks": [
+    {
+      "slug": "openusd",
+      "skillId": "openusd",
+      "name": "PixarAnimationStudios/OpenUSD",
+      "repoUrl": "https://github.com/PixarAnimationStudios/OpenUSD",
+      "license": "Tomorrow Open Source Technology License 1.0",
+      "licenseTier": "fetch-only-restricted",
+      "runtimes": [
+        "cpp",
+        "python-cuda"
+      ],
+      "path": "/playbooks/openusd.md",
+      "install": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- add pixaranimationstudios/openusd claude"
+    },
+    {
+      "slug": "openvdb",
+      "skillId": "openvdb",
+      "name": "AcademySoftwareFoundation/openvdb",
+      "repoUrl": "https://github.com/AcademySoftwareFoundation/openvdb",
+      "license": "Apache-2.0",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "cpp",
+        "python-cuda"
+      ],
+      "path": "/playbooks/openvdb.md",
+      "install": "git clone, cmake .., make -j4 && make install"
+    },
+    {
+      "slug": "nvidia-warp",
+      "skillId": "warp",
+      "name": "NVIDIA/warp",
+      "repoUrl": "https://github.com/NVIDIA/warp",
+      "license": "Apache-2.0",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "python-cuda"
+      ],
+      "path": "/playbooks/nvidia-warp.md",
+      "install": "pip install warp-lang"
+    },
+    {
+      "slug": "openmoonray",
+      "skillId": "openmoonray",
+      "name": "openmoonray",
+      "repoUrl": "https://github.com/OpenMoonRay/openmoonray",
+      "license": "Apache-2.0",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "cpp"
+      ],
+      "path": "/playbooks/openmoonray.md",
+      "install": "git clone https://github.com/OpenMoonRay/openmoonray.git"
+    },
+    {
+      "slug": "oidn",
+      "skillId": "oidn",
+      "name": "Open Image Denoise",
+      "repoUrl": "https://github.com/RenderKit/oidn",
+      "license": "Apache-2.0",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "cpp"
+      ],
+      "path": "/playbooks/oidn.md",
+      "install": "No command; README covers drivers and builds"
+    },
+    {
+      "slug": "joltphysics",
+      "skillId": "joltphysics",
+      "name": "jrouwe/JoltPhysics",
+      "repoUrl": "https://github.com/jrouwe/JoltPhysics",
+      "license": "MIT",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "cpp",
+        "godot",
+        "browser-wasm"
+      ],
+      "path": "/playbooks/joltphysics.md",
+      "install": "git clone https://github.com/jrouwe/JoltPhysics.git && read the README"
+    },
+    {
+      "slug": "opencolorio",
+      "skillId": "opencolorio",
+      "name": "AcademySoftwareFoundation/OpenColorIO",
+      "repoUrl": "https://github.com/AcademySoftwareFoundation/OpenColorIO",
+      "license": "BSD",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "cpp",
+        "python-cuda"
+      ],
+      "path": "/playbooks/opencolorio.md",
+      "install": "git clone https://github.com/AcademySoftwareFoundation/OpenColorIO.git && read the README"
+    },
+    {
+      "slug": "opentimelineio",
+      "skillId": "opentimelineio",
+      "name": "AcademySoftwareFoundation/OpenTimelineIO",
+      "repoUrl": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
+      "license": "Apache-2.0",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "python-cuda",
+        "cpp"
+      ],
+      "path": "/playbooks/opentimelineio.md",
+      "install": "python -m pip install opentimelineio"
+    },
+    {
+      "slug": "materialx",
+      "skillId": "materialx",
+      "name": "MaterialX",
+      "repoUrl": "https://github.com/AcademySoftwareFoundation/MaterialX",
+      "license": "Apache-2.0",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "cpp",
+        "blender"
+      ],
+      "path": "/playbooks/materialx.md",
+      "install": "No command; README links build docs"
+    },
+    {
+      "slug": "slang",
+      "skillId": "slang",
+      "name": "slang",
+      "repoUrl": "https://github.com/shader-slang/slang",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "cpp",
+        "unreal",
+        "godot",
+        "browser-webgpu"
+      ],
+      "path": "/playbooks/slang.md",
+      "install": "Use a pre-built binary package from https://github.com/shader-slang/slang/releases; agent skills at https://github.com/shader-slang/slang-user-skills"
+    },
+    {
+      "slug": "mediabunny",
+      "skillId": "mediabunny",
+      "name": "mediabunny",
+      "repoUrl": "https://github.com/Vanilagy/mediabunny",
+      "license": "MPL-2.0",
+      "licenseTier": "mpl-file-copyleft",
+      "runtimes": [
+        "browser-wasm",
+        "node"
+      ],
+      "path": "/playbooks/mediabunny.md",
+      "install": "npm install mediabunny ; npm install # Install dependencies"
+    },
+    {
+      "slug": "spark",
+      "skillId": "spark",
+      "name": "sparkjsdev/spark",
+      "repoUrl": "https://github.com/sparkjsdev/spark",
+      "license": "MIT",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "browser-webgpu"
+      ],
+      "path": "/playbooks/spark.md",
+      "install": "npm install @sparkjsdev/spark"
+    },
+    {
+      "slug": "supersplat",
+      "skillId": "supersplat",
+      "name": "SuperSplat",
+      "repoUrl": "https://github.com/playcanvas/supersplat",
+      "license": "MIT",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "browser-webgpu",
+        "node"
+      ],
+      "path": "/playbooks/supersplat.md",
+      "install": "git clone https://github.com/playcanvas/supersplat.git, npm install, npm run develop"
+    },
+    {
+      "slug": "babylonjs",
+      "skillId": "babylon.js",
+      "name": "BabylonJS/Babylon.js",
+      "repoUrl": "https://github.com/BabylonJS/Babylon.js",
+      "license": "Apache-2.0",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "browser-webgpu"
+      ],
+      "path": "/playbooks/babylonjs.md",
+      "install": "npm install babylonjs --save"
+    },
+    {
+      "slug": "typegpu",
+      "skillId": "typegpu",
+      "name": "TypeGPU",
+      "repoUrl": "https://github.com/software-mansion/TypeGPU",
+      "license": "MIT",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "browser-webgpu"
+      ],
+      "path": "/playbooks/typegpu.md",
+      "install": "README references npx typegpu@latest for new projects and ships a TypeGPU skill under node_modules/typegpu/skills/typegpu/."
+    },
+    {
+      "slug": "open-pencil",
+      "skillId": "open-pencil",
+      "name": "open-pencil",
+      "repoUrl": "https://github.com/open-pencil/open-pencil",
+      "license": "MIT",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "browser-wasm"
+      ],
+      "path": "/playbooks/open-pencil.md",
+      "install": "claude mcp add --scope user open-pencil -- openpencil-mcp ; npx skills add open-pencil/open-pencil"
+    },
+    {
+      "slug": "vello",
+      "skillId": "vello",
+      "name": "linebender/vello",
+      "repoUrl": "https://github.com/linebender/vello",
+      "license": "MIT / Apache-2.0",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "tauri-rust"
+      ],
+      "path": "/playbooks/vello.md",
+      "install": "cargo run -p vello_cpu_winit --release"
+    },
+    {
+      "slug": "yjs",
+      "skillId": "yjs",
+      "name": "yjs",
+      "repoUrl": "https://github.com/yjs/yjs",
+      "license": "MIT",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "node",
+        "browser-wasm"
+      ],
+      "path": "/playbooks/yjs.md",
+      "install": "npm i yjs y-websocket"
+    },
+    {
+      "slug": "grounded-sam-2",
+      "skillId": "grounded-sam-2",
+      "name": "Grounded-SAM-2",
+      "repoUrl": "https://github.com/IDEA-Research/Grounded-SAM-2",
+      "license": "Apache-2.0",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "python-cuda"
+      ],
+      "path": "/playbooks/grounded-sam-2.md",
+      "install": "pip3 install torch torchvision torchaudio ; pip install -e ."
+    },
+    {
+      "slug": "alltracker",
+      "skillId": "alltracker",
+      "name": "alltracker",
+      "repoUrl": "https://github.com/aharley/alltracker",
+      "license": "MIT",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "python-cuda"
+      ],
+      "path": "/playbooks/alltracker.md",
+      "install": "pip install -r requirements.txt"
+    },
+    {
+      "slug": "depth-anything-v2",
+      "skillId": "depth-anything-v2",
+      "name": "Depth-Anything-V2",
+      "repoUrl": "https://github.com/DepthAnything/Depth-Anything-V2",
+      "license": "Apache-2.0",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "python-cuda",
+        "ios-arkit"
+      ],
+      "path": "/playbooks/depth-anything-v2.md",
+      "install": "git clone https://github.com/DepthAnything/Depth-Anything-V2 ; pip install -r requirements.txt ; python run.py"
+    },
+    {
+      "slug": "droid-slam",
+      "skillId": "droid-slam",
+      "name": "DROID-SLAM",
+      "repoUrl": "https://github.com/princeton-vl/DROID-SLAM",
+      "license": "BSD-3-Clause",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "python-cuda"
+      ],
+      "path": "/playbooks/droid-slam.md",
+      "install": "git clone https://github.com/princeton-vl/DROID-SLAM.git"
+    },
+    {
+      "slug": "steam-audio",
+      "skillId": "steam-audio",
+      "name": "steam-audio",
+      "repoUrl": "https://github.com/ValveSoftware/steam-audio",
+      "license": "Apache-2.0",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "audio-dsp",
+        "unreal",
+        "godot"
+      ],
+      "path": "/playbooks/steam-audio.md",
+      "install": "git clone https://github.com/ValveSoftware/steam-audio.git"
+    },
+    {
+      "slug": "ace-step",
+      "skillId": "ace-step",
+      "name": "ACE-Step",
+      "repoUrl": "https://github.com/ACE-Music/ACE-Step",
+      "license": "Apache-2.0",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "python-cuda",
+        "audio-dsp"
+      ],
+      "path": "/playbooks/ace-step.md",
+      "install": "git clone https://github.com/ace-step/ACE-Step.git"
+    },
+    {
+      "slug": "chatterbox",
+      "skillId": "chatterbox",
+      "name": "chatterbox",
+      "repoUrl": "https://github.com/resemble-ai/chatterbox",
+      "license": "MIT",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "python-cuda",
+        "audio-dsp"
+      ],
+      "path": "/playbooks/chatterbox.md",
+      "install": "pip install chatterbox-tts ; pip install -e ."
+    },
+    {
+      "slug": "opencities",
+      "skillId": "opencities",
+      "name": "opencities",
+      "repoUrl": "https://github.com/william-wei-zhu/opencities",
+      "license": "MIT (code; city data mostly ODbL)",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "browser-webgpu",
+        "node"
+      ],
+      "path": "/playbooks/opencities.md",
+      "install": "git clone https://github.com/william-wei-zhu/opencities && cd opencities && npm install ; or npm install opencities three"
+    },
+    {
+      "slug": "worldkit-harness",
+      "skillId": "worldkit-harness",
+      "name": "worldkit-harness",
+      "repoUrl": "https://github.com/pcomans/worldkit-harness",
+      "license": "MIT (code; from-scratch assets CC BY 4.0)",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "node",
+        "tauri-rust"
+      ],
+      "path": "/playbooks/worldkit-harness.md",
+      "install": "git clone https://github.com/pcomans/worldkit-harness.git && cd worldkit-harness && npm ci"
+    },
+    {
+      "slug": "intertidal",
+      "skillId": "intertidal",
+      "name": "Intertidal \u2014 Real-Time WebGPU Water & White-Water Fluid Simulation",
+      "repoUrl": "https://github.com/jeantimex/Intertidal",
+      "license": "MIT",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "browser-webgpu"
+      ],
+      "path": "/playbooks/intertidal.md",
+      "install": "git clone https://github.com/jeantimex/Intertidal.git ; cd Intertidal/web ; npm install ; npm run dev"
+    },
+    {
+      "slug": "rive-runtime",
+      "skillId": "rive-runtime",
+      "name": "rive-app/rive-runtime",
+      "repoUrl": "https://github.com/rive-app/rive-runtime",
+      "license": "MIT",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "browser-wasm",
+        "ios-arkit"
+      ],
+      "path": "/playbooks/rive-runtime.md",
+      "install": "git clone https://github.com/rive-app/rive-runtime.git and build per README / platform bindings (Apple, Android, Flutter, Unity, Unreal, Web)"
+    },
+    {
+      "slug": "tsubunova",
+      "skillId": "tsubunova",
+      "name": "TsubuNova",
+      "repoUrl": "https://github.com/HarukiExplorer/TsubuNova",
+      "license": "MIT",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "browser-webgpu"
+      ],
+      "path": "/playbooks/tsubunova.md",
+      "install": "git clone https://github.com/HarukiExplorer/TsubuNova.git"
+    },
+    {
+      "slug": "parley",
+      "skillId": "linebender-parley",
+      "name": "parley",
+      "repoUrl": "https://github.com/linebender/parley",
+      "license": "Apache-2.0 OR MIT",
+      "licenseTier": "commercial-safe",
+      "runtimes": [
+        "tauri-rust"
+      ],
+      "path": "/playbooks/parley.md",
+      "install": "git clone https://github.com/linebender/parley.git"
+    }
+  ]
+}

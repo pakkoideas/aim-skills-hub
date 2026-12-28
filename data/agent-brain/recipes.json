@@ -1,0 +1,1442 @@
+{
+  "updated": "2026-12-28",
+  "count": 16,
+  "recipes": [
+    {
+      "id": "unreal-realistic-worlds",
+      "domain": "unreal-worldbuilding",
+      "title": "Unreal Engine realistic world-building",
+      "goal": "Build a georeferenced Unreal world from GIS/OSM, foliage, Lumen lighting, USD interchange, PCG, and photogrammetry/splats.",
+      "runtimes": [
+        "unreal",
+        "python-cuda",
+        "cpp"
+      ],
+      "commercialSafeOnly": false,
+      "loadout": "unreal-realistic-worlds",
+      "wiringOrder": [
+        "Install Unreal agent skills, then Cesium for Unreal with a known origin.",
+        "Ingest OSM / 3D Tiles; keep 1uu = 1cm or document the scale.",
+        "Bring MaterialX looks and OCIO ACES; lock OTIO for cameras.",
+        "Drop splat / photogrammetry last; Nanite + Lumen on the target GPU."
+      ],
+      "gotchas": [
+        "Epic Unreal Engine itself is EULA (fetch-from-source, not hub-bundled).",
+        "PrevizSetLink checklist: origin, georeference, PCG compile, OTIO camera, ACES still."
+      ],
+      "stack": [
+        {
+          "id": "unreal-engine-skills-for-claude",
+          "name": "Official Epic Games Unreal Skills",
+          "role": "Unreal agent skills (MIT plugin)",
+          "repo": "EpicGames/unreal-engine-skills-for-claude-code-plugin",
+          "repoUrl": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "/plugin install unreal-engine-skills-for-claude-code@claude-plugins-official"
+        },
+        {
+          "id": "cesium-unreal",
+          "name": "cesium-unreal",
+          "role": "GIS / 3D Tiles georeference",
+          "repo": "CesiumGS/cesium-unreal",
+          "repoUrl": "https://github.com/CesiumGS/cesium-unreal",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "Unreal: clone into your project Plugins/ folder and regenerate project files (per README): git clone https://github.com/CesiumGS/cesium-unreal.git Plugins/cesium-unreal"
+        },
+        {
+          "id": "gaussiansplattingforunrealengine",
+          "name": "GaussianSplattingForUnrealEngine",
+          "role": "Photogrammetry / Gaussian splats",
+          "repo": "Italink/GaussianSplattingForUnrealEngine",
+          "repoUrl": "https://github.com/Italink/GaussianSplattingForUnrealEngine",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/Italink/GaussianSplattingForUnrealEngine.git <YourProject>/Plugins/ ; enable the plugin (per README)"
+        },
+        {
+          "id": "openvdb",
+          "name": "AcademySoftwareFoundation/openvdb",
+          "role": "Sparse volume / destruction caches",
+          "repo": "AcademySoftwareFoundation/openvdb",
+          "repoUrl": "https://github.com/AcademySoftwareFoundation/openvdb",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone, cmake .., make -j4 && make install"
+        },
+        {
+          "id": "materialx",
+          "name": "MaterialX",
+          "role": "Lookdev interchange",
+          "repo": "AcademySoftwareFoundation/MaterialX",
+          "repoUrl": "https://github.com/AcademySoftwareFoundation/MaterialX",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "No command; README links build docs"
+        },
+        {
+          "id": "opencolorio",
+          "name": "AcademySoftwareFoundation/OpenColorIO",
+          "role": "ACES display pipeline",
+          "repo": "AcademySoftwareFoundation/OpenColorIO",
+          "repoUrl": "https://github.com/AcademySoftwareFoundation/OpenColorIO",
+          "license": "BSD",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/AcademySoftwareFoundation/OpenColorIO.git && read the README"
+        },
+        {
+          "id": "opentimelineio",
+          "name": "AcademySoftwareFoundation/OpenTimelineIO",
+          "role": "Editorial camera / shot interchange",
+          "repo": "AcademySoftwareFoundation/OpenTimelineIO",
+          "repoUrl": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "python -m pip install opentimelineio"
+        },
+        {
+          "id": "blendertools",
+          "name": "BlenderTools",
+          "role": "Blender send-to-Unreal (Epic)",
+          "repo": "EpicGames/BlenderTools",
+          "repoUrl": "https://github.com/EpicGames/BlenderTools",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "Download the add-on zip from the Releases page (README links releases for Send to Unreal and UE to Rigify), then install in Blender."
+        }
+      ],
+      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- unreal-realistic-worlds claude"
+    },
+    {
+      "id": "godot-cpp-rust-games",
+      "domain": "game-dev",
+      "title": "Godot 4 / C++ / Rust game stack",
+      "goal": "Ship a Godot 4 game with Jolt physics, Slang shaders, 2D/3D rigging, and isometric/wargame options.",
+      "runtimes": [
+        "godot",
+        "cpp",
+        "tauri-rust"
+      ],
+      "commercialSafeOnly": true,
+      "loadout": "game-dev-engines",
+      "wiringOrder": [
+        "Start from Godot 4 + godot-cpp template.",
+        "Enable Jolt; keep physics in metres.",
+        "Author shaders in Slang; compile per backend.",
+        "2D characters via Bone-2D or Rive; keep MIT sources in-tree."
+      ],
+      "gotchas": [
+        "Godot MIT is hub-commercial-safe; Unreal EULA is not this recipe.",
+        "Bone-2D Spine export is a format bridge \u2014 Spine Editor itself is proprietary."
+      ],
+      "stack": [
+        {
+          "id": "godot",
+          "name": "godotengine/godot",
+          "role": "Godot 4 engine",
+          "repo": "godotengine/godot",
+          "repoUrl": "https://github.com/godotengine/godot",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "No command; README \"Getting the engine\": binary downloads from the Godot website, or compile from source"
+        },
+        {
+          "id": "godot-cpp",
+          "name": "godot-cpp",
+          "role": "C++ GDExtension",
+          "repo": "godotengine/godot-cpp",
+          "repoUrl": "https://github.com/godotengine/godot-cpp",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone --recursive https://github.com/godotengine/godot-cpp && cd godot-cpp && scons api_version=4.3 (README: build your extension into a shared library and load it with a .gdextension file)"
+        },
+        {
+          "id": "joltphysics",
+          "name": "jrouwe/JoltPhysics",
+          "role": "Deterministic physics",
+          "repo": "jrouwe/JoltPhysics",
+          "repoUrl": "https://github.com/jrouwe/JoltPhysics",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/jrouwe/JoltPhysics.git && read the README"
+        },
+        {
+          "id": "slang",
+          "name": "slang",
+          "role": "Cross-API shaders",
+          "repo": "shader-slang/slang",
+          "repoUrl": "https://github.com/shader-slang/slang",
+          "license": "Apache-2.0 WITH LLVM-exception",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "Use a pre-built binary package from https://github.com/shader-slang/slang/releases; agent skills at https://github.com/shader-slang/slang-user-skills"
+        },
+        {
+          "id": "bevy",
+          "name": "bevyengine/bevy",
+          "role": "Rust ECS alternative / tools",
+          "repo": "bevyengine/bevy",
+          "repoUrl": "https://github.com/bevyengine/bevy",
+          "license": "MIT / Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "cargo run --example breakout"
+        },
+        {
+          "id": "bone-2d",
+          "name": "Bone-2D",
+          "role": "2D skeletal (Spine 4.3 export)",
+          "repo": "iamgatz/Bone-2D",
+          "repoUrl": "https://github.com/iamgatz/Bone-2D",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/iamgatz/Bone-2D.git"
+        },
+        {
+          "id": "rive-runtime",
+          "name": "rive-app/rive-runtime",
+          "role": "2D motion / HUD",
+          "repo": "rive-app/rive-runtime",
+          "repoUrl": "https://github.com/rive-app/rive-runtime",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/rive-app/rive-runtime.git and build per README / platform bindings (Apple, Android, Flutter, Unity, Unreal, Web)"
+        }
+      ],
+      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- game-dev-engines claude"
+    },
+    {
+      "id": "blender-usd-character",
+      "domain": "3d-modeling-rigging",
+      "title": "3D modeling, sculpting, rigging, cloth, animal animation",
+      "goal": "Model and rig in Blender, interchange via OpenUSD/MaterialX, dress with Rocketbox humans, keep cloth/animal motion production-safe.",
+      "runtimes": [
+        "blender",
+        "python-cuda"
+      ],
+      "commercialSafeOnly": false,
+      "loadout": "3d-modeling-rigging",
+      "wiringOrder": [
+        "Install blender-skills; fetch Blender itself from source (GPL).",
+        "Lock looks in MaterialX; do not vendor Pixar OpenUSD (Tomorrow license).",
+        "Rocketbox for crowd/hero humans; credit MIT and note archived.",
+        "Export USD/glTF for Unreal or Godot."
+      ],
+      "gotchas": [
+        "Blender is GPL \u2014 fine to run, do not vendor.",
+        "Pixar OpenUSD is not commercial-safe on this hub."
+      ],
+      "stack": [
+        {
+          "id": "blender-skills",
+          "name": "blender-skills",
+          "role": "Blender agent skills (MIT)",
+          "repo": "arjun988/blender-skills",
+          "repoUrl": "https://github.com/arjun988/blender-skills",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/arjun988/blender-skills.git then cp -r blender-skills/.claude/skills /path/to/your/project/.claude/skills/ (Cursor: copy into .cursor/skills/)"
+        },
+        {
+          "id": "materialx",
+          "name": "MaterialX",
+          "role": "Lookdev",
+          "repo": "AcademySoftwareFoundation/MaterialX",
+          "repoUrl": "https://github.com/AcademySoftwareFoundation/MaterialX",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "No command; README links build docs"
+        },
+        {
+          "id": "microsoft-rocketbox",
+          "name": "Microsoft-Rocketbox",
+          "role": "115 MIT rigged humans (archived)",
+          "repo": "microsoft/Microsoft-Rocketbox",
+          "repoUrl": "https://github.com/microsoft/Microsoft-Rocketbox",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/microsoft/Microsoft-Rocketbox.git"
+        },
+        {
+          "id": "openvdb",
+          "name": "AcademySoftwareFoundation/openvdb",
+          "role": "Sculpt / volume caches",
+          "repo": "AcademySoftwareFoundation/openvdb",
+          "repoUrl": "https://github.com/AcademySoftwareFoundation/openvdb",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone, cmake .., make -j4 && make install"
+        },
+        {
+          "id": "intertidal",
+          "name": "Intertidal \u2014 Real-Time WebGPU Water & White-Water Fluid Simulation",
+          "role": "Water / cloth-adjacent foam ref",
+          "repo": "jeantimex/Intertidal",
+          "repoUrl": "https://github.com/jeantimex/Intertidal",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/jeantimex/Intertidal.git ; cd Intertidal/web ; npm install ; npm run dev"
+        },
+        {
+          "id": "blender",
+          "name": "Blender",
+          "role": "Blender app (GPL \u2014 fetch-from-source)",
+          "repo": "blender/blender",
+          "repoUrl": "https://github.com/blender/blender",
+          "license": "GPL",
+          "licenseClass": "fetch-only-restricted",
+          "commercialSafe": false,
+          "install": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- add blender/blender claude"
+        }
+      ],
+      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- 3d-modeling-rigging claude"
+    },
+    {
+      "id": "real-3d-cities",
+      "domain": "real-3d-cities",
+      "title": "Real 3D cities at scale",
+      "goal": "Load a real city at 1 unit = 1 metre with OpenCities / WorldKit, Three.js, and the @div8k hero-landmark cutout rule.",
+      "runtimes": [
+        "browser-webgpu",
+        "node",
+        "tauri-rust"
+      ],
+      "commercialSafeOnly": false,
+      "loadout": "real-3d-cities",
+      "wiringOrder": [
+        "npm install opencities three; loadCity with metres.",
+        "Cut hero landmarks as named meshes.",
+        "WorldKit harness for survey/lidar truth; places/assets stay fetch-from-source.",
+        "Credit OSM / OpenCities / Philipp Comans as required."
+      ],
+      "gotchas": [
+        "ODbL on city data; do not vendor worldkit-places.",
+        "Builder portraits in OpenCities site/public/brand/builders are not licensed."
+      ],
+      "stack": [
+        {
+          "id": "opencities",
+          "name": "opencities",
+          "role": "Open city tiles (MIT code, ODbL data)",
+          "repo": "william-wei-zhu/opencities",
+          "repoUrl": "https://github.com/william-wei-zhu/opencities",
+          "license": "MIT (code; city data mostly ODbL)",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/william-wei-zhu/opencities && cd opencities && npm install ; or npm install opencities three"
+        },
+        {
+          "id": "worldkit-harness",
+          "name": "worldkit-harness",
+          "role": "Agent OSM \u2192 3D Tiles harness",
+          "repo": "pcomans/worldkit-harness",
+          "repoUrl": "https://github.com/pcomans/worldkit-harness",
+          "license": "MIT (code; from-scratch assets CC BY 4.0)",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/pcomans/worldkit-harness.git && cd worldkit-harness && npm ci"
+        },
+        {
+          "id": "three.js",
+          "name": "mrdoob/three.js",
+          "role": "Runtime scene (metres)",
+          "repo": "mrdoob/three.js",
+          "repoUrl": "https://github.com/mrdoob/three.js",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone --depth=1 https://github.com/mrdoob/three.js.git (or npm install three)"
+        },
+        {
+          "id": "cesium-unreal",
+          "name": "cesium-unreal",
+          "role": "Optional Unreal georeference",
+          "repo": "CesiumGS/cesium-unreal",
+          "repoUrl": "https://github.com/CesiumGS/cesium-unreal",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "Unreal: clone into your project Plugins/ folder and regenerate project files (per README): git clone https://github.com/CesiumGS/cesium-unreal.git Plugins/cesium-unreal"
+        },
+        {
+          "id": "microsoft-rocketbox",
+          "name": "Microsoft-Rocketbox",
+          "role": "Pedestrians",
+          "repo": "microsoft/Microsoft-Rocketbox",
+          "repoUrl": "https://github.com/microsoft/Microsoft-Rocketbox",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/microsoft/Microsoft-Rocketbox.git"
+        },
+        {
+          "id": "asam-openx-assets",
+          "name": "asam-openx-assets",
+          "role": "Vehicles (check per-model credits)",
+          "repo": "Persival-GmbH/asam-openx-assets",
+          "repoUrl": "https://github.com/Persival-GmbH/asam-openx-assets",
+          "license": "MPL-2.0 (site credits vehicles CC BY 4.0)",
+          "licenseClass": "mpl-file-copyleft",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/Persival-GmbH/asam-openx-assets.git"
+        }
+      ],
+      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- real-3d-cities claude"
+    },
+    {
+      "id": "procedural-vfx-fluids",
+      "domain": "vfx-fluids",
+      "title": "Procedural VFX, fluids, destruction, path tracing",
+      "goal": "Simulate fluids and destruction, denoise, and path-trace with Warp, OpenVDB, MoonRay, OIDN, and Intertidal.",
+      "runtimes": [
+        "python-cuda",
+        "cpp",
+        "browser-webgpu"
+      ],
+      "commercialSafeOnly": true,
+      "loadout": "previz-desktop-gpu",
+      "wiringOrder": [
+        "Prototype in Warp; cache OpenVDB.",
+        "Beauty in MoonRay; OIDN denoise.",
+        "Interactive water in Intertidal (COOP/COEP); TsubuNova for flipbooks / engine export."
+      ],
+      "gotchas": [
+        "MoonRay and Warp need a real GPU; browser path is Intertidal / TsubuNova.",
+        "SharedArrayBuffer needs COOP/COEP."
+      ],
+      "stack": [
+        {
+          "id": "warp",
+          "name": "NVIDIA/warp",
+          "role": "NVIDIA Warp GPU sim",
+          "repo": "NVIDIA/warp",
+          "repoUrl": "https://github.com/NVIDIA/warp",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "pip install warp-lang"
+        },
+        {
+          "id": "openvdb",
+          "name": "AcademySoftwareFoundation/openvdb",
+          "role": "Volume / destruction caches",
+          "repo": "AcademySoftwareFoundation/openvdb",
+          "repoUrl": "https://github.com/AcademySoftwareFoundation/openvdb",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone, cmake .., make -j4 && make install"
+        },
+        {
+          "id": "openmoonray",
+          "name": "openmoonray",
+          "role": "Production path tracer",
+          "repo": "OpenMoonRay/openmoonray",
+          "repoUrl": "https://github.com/OpenMoonRay/openmoonray",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/OpenMoonRay/openmoonray.git"
+        },
+        {
+          "id": "oidn",
+          "name": "Open Image Denoise",
+          "role": "Open Image Denoise",
+          "repo": "RenderKit/oidn",
+          "repoUrl": "https://github.com/RenderKit/oidn",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "No command; README covers drivers and builds"
+        },
+        {
+          "id": "intertidal",
+          "name": "Intertidal \u2014 Real-Time WebGPU Water & White-Water Fluid Simulation",
+          "role": "Browser WebGPU water",
+          "repo": "jeantimex/Intertidal",
+          "repoUrl": "https://github.com/jeantimex/Intertidal",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/jeantimex/Intertidal.git ; cd Intertidal/web ; npm install ; npm run dev"
+        },
+        {
+          "id": "tsubunova",
+          "name": "TsubuNova",
+          "role": "Offline-in-browser particle VFX",
+          "repo": "HarukiExplorer/TsubuNova",
+          "repoUrl": "https://github.com/HarukiExplorer/TsubuNova",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/HarukiExplorer/TsubuNova.git"
+        }
+      ],
+      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- previz-desktop-gpu claude"
+    },
+    {
+      "id": "film-color-editorial",
+      "domain": "color-editorial",
+      "title": "Film color science, editorial interchange, finishing",
+      "goal": "ACES/OCIO display, OTIO timelines, MaterialX looks for finishing.",
+      "runtimes": [
+        "cpp",
+        "python-cuda",
+        "node"
+      ],
+      "commercialSafeOnly": true,
+      "loadout": "previz-desktop-gpu",
+      "wiringOrder": [
+        "Adopt ACES config from opencolorio-config-aces.",
+        "Round-trip shots in OTIO.",
+        "Lock looks in MaterialX before engine ingest."
+      ],
+      "gotchas": [
+        "Do not bake display-referred sRGB into linear EXR plates."
+      ],
+      "stack": [
+        {
+          "id": "opencolorio",
+          "name": "AcademySoftwareFoundation/OpenColorIO",
+          "role": "Color management",
+          "repo": "AcademySoftwareFoundation/OpenColorIO",
+          "repoUrl": "https://github.com/AcademySoftwareFoundation/OpenColorIO",
+          "license": "BSD",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/AcademySoftwareFoundation/OpenColorIO.git && read the README"
+        },
+        {
+          "id": "opencolorio-config-aces",
+          "name": "AcademySoftwareFoundation/OpenColorIO-Config-ACES",
+          "role": "ACES configs",
+          "repo": "AcademySoftwareFoundation/OpenColorIO-Config-ACES",
+          "repoUrl": "https://github.com/AcademySoftwareFoundation/OpenColorIO-Config-ACES",
+          "license": "BSD",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone --recursive https://github.com/AcademySoftwareFoundation/OpenColorIO-Config-ACES.git (pre-built .ocio configs also on [GitHub Releases](https://github.com/AcademySoftwareFoundation/OpenColorIO-Config-ACES/releases))"
+        },
+        {
+          "id": "opentimelineio",
+          "name": "AcademySoftwareFoundation/OpenTimelineIO",
+          "role": "Editorial interchange",
+          "repo": "AcademySoftwareFoundation/OpenTimelineIO",
+          "repoUrl": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "python -m pip install opentimelineio"
+        },
+        {
+          "id": "materialx",
+          "name": "MaterialX",
+          "role": "Lookdev",
+          "repo": "AcademySoftwareFoundation/MaterialX",
+          "repoUrl": "https://github.com/AcademySoftwareFoundation/MaterialX",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "No command; README links build docs"
+        }
+      ],
+      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- previz-desktop-gpu claude"
+    },
+    {
+      "id": "browser-realtime-vfx-nle",
+      "domain": "previz-browser",
+      "title": "Browser real-time VFX and NLE",
+      "goal": "Edit, track, segment, and depth-grade in the browser with mediabunny, OpenCut/freecut, Grounded-SAM-2, AllTracker, Depth-Anything-V2, TypeGPU, spark.",
+      "runtimes": [
+        "browser-webgpu",
+        "browser-wasm",
+        "node"
+      ],
+      "commercialSafeOnly": false,
+      "loadout": "previz-browser-vfx",
+      "wiringOrder": [
+        "Cut in OpenCut/freecut; decode with mediabunny under MPL file rules.",
+        "Track + segment + depth as separate passes.",
+        "Composite splats in spark; shade with TypeGPU."
+      ],
+      "gotchas": [
+        "mediabunny is MPL-2.0 file copyleft \u2014 do not vendor.",
+        "COOP/COEP for threaded decode."
+      ],
+      "stack": [
+        {
+          "id": "mediabunny",
+          "name": "mediabunny",
+          "role": "Media decode / mux (MPL-2.0)",
+          "repo": "Vanilagy/mediabunny",
+          "repoUrl": "https://github.com/Vanilagy/mediabunny",
+          "license": "MPL-2.0",
+          "licenseClass": "mpl-file-copyleft",
+          "commercialSafe": true,
+          "install": "npm install mediabunny ; npm install # Install dependencies"
+        },
+        {
+          "id": "opencut",
+          "name": "OpenCut-app/OpenCut",
+          "role": "Open NLE",
+          "repo": "OpenCut-app/OpenCut",
+          "repoUrl": "https://github.com/OpenCut-app/OpenCut",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/OpenCut-app/OpenCut.git && read the README"
+        },
+        {
+          "id": "freecut",
+          "name": "walterlow/freecut",
+          "role": "Lightweight cut",
+          "repo": "walterlow/freecut",
+          "repoUrl": "https://github.com/walterlow/freecut",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/walterlow/freecut.git then npm install and npm run dev"
+        },
+        {
+          "id": "grounded-sam-2",
+          "name": "Grounded-SAM-2",
+          "role": "Prompted segmentation",
+          "repo": "IDEA-Research/Grounded-SAM-2",
+          "repoUrl": "https://github.com/IDEA-Research/Grounded-SAM-2",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "pip3 install torch torchvision torchaudio ; pip install -e ."
+        },
+        {
+          "id": "alltracker",
+          "name": "alltracker",
+          "role": "Point tracking",
+          "repo": "aharley/alltracker",
+          "repoUrl": "https://github.com/aharley/alltracker",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "pip install -r requirements.txt"
+        },
+        {
+          "id": "depth-anything-v2",
+          "name": "Depth-Anything-V2",
+          "role": "Monocular depth",
+          "repo": "DepthAnything/Depth-Anything-V2",
+          "repoUrl": "https://github.com/DepthAnything/Depth-Anything-V2",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/DepthAnything/Depth-Anything-V2 ; pip install -r requirements.txt ; python run.py"
+        },
+        {
+          "id": "typegpu",
+          "name": "TypeGPU",
+          "role": "Typed WGSL",
+          "repo": "software-mansion/TypeGPU",
+          "repoUrl": "https://github.com/software-mansion/TypeGPU",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "README references npx typegpu@latest for new projects and ships a TypeGPU skill under node_modules/typegpu/skills/typegpu/."
+        },
+        {
+          "id": "spark",
+          "name": "sparkjsdev/spark",
+          "role": "Splat playback",
+          "repo": "sparkjsdev/spark",
+          "repoUrl": "https://github.com/sparkjsdev/spark",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "npm install @sparkjsdev/spark"
+        }
+      ],
+      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- previz-browser-vfx claude"
+    },
+    {
+      "id": "browser-realtime-design",
+      "domain": "realtime-design",
+      "title": "Browser real-time design and collaborative canvas",
+      "goal": "Infinite canvas + layout + CRDT collab with open-pencil, Grida, gpucanvas, Vello, Taffy, Yjs, Rive.",
+      "runtimes": [
+        "browser-webgpu",
+        "browser-wasm",
+        "node"
+      ],
+      "commercialSafeOnly": true,
+      "loadout": "previz-browser-vfx",
+      "wiringOrder": [
+        "Pick Grida or open-pencil for authoring; gpucanvas when DOM count is huge.",
+        "Layout with Taffy/Yoga; draw with Vello on native.",
+        "Yjs for multiplayer; Rive for motion HUD.",
+        "Onlook: STUDIO_TELEMETRY=0; no brand assets."
+      ],
+      "gotchas": [
+        "gpucanvas WebGPU needs Chrome 157+.",
+        "Onlook Apache carve-out on icons/sounds."
+      ],
+      "stack": [
+        {
+          "id": "open-pencil",
+          "name": "open-pencil",
+          "role": "Open pencil / sketch canvas",
+          "repo": "open-pencil/open-pencil",
+          "repoUrl": "https://github.com/open-pencil/open-pencil",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "claude mcp add --scope user open-pencil -- openpencil-mcp ; npx skills add open-pencil/open-pencil"
+        },
+        {
+          "id": "grida",
+          "name": "grida",
+          "role": "Open design canvas",
+          "repo": "gridaco/grida",
+          "repoUrl": "https://github.com/gridaco/grida",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/gridaco/grida.git"
+        },
+        {
+          "id": "gpucanvas",
+          "name": "gpucanvas",
+          "role": "WebGPU infinite DOM canvas",
+          "repo": "berkantay/gpucanvas",
+          "repoUrl": "https://github.com/berkantay/gpucanvas",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "npm install gpucanvas"
+        },
+        {
+          "id": "vello",
+          "name": "linebender/vello",
+          "role": "GPU 2D renderer (Rust)",
+          "repo": "linebender/vello",
+          "repoUrl": "https://github.com/linebender/vello",
+          "license": "MIT / Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "cargo run -p vello_cpu_winit --release"
+        },
+        {
+          "id": "taffy",
+          "name": "taffy",
+          "role": "Flex/grid layout (Rust)",
+          "repo": "DioxusLabs/taffy",
+          "repoUrl": "https://github.com/DioxusLabs/taffy",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/DioxusLabs/taffy.git"
+        },
+        {
+          "id": "yjs",
+          "name": "yjs",
+          "role": "CRDT collab",
+          "repo": "yjs/yjs",
+          "repoUrl": "https://github.com/yjs/yjs",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "npm i yjs y-websocket"
+        },
+        {
+          "id": "rive-runtime",
+          "name": "rive-app/rive-runtime",
+          "role": "Interactive 2D",
+          "repo": "rive-app/rive-runtime",
+          "repoUrl": "https://github.com/rive-app/rive-runtime",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/rive-app/rive-runtime.git and build per README / platform bindings (Apple, Android, Flutter, Unity, Unreal, Web)"
+        },
+        {
+          "id": "onlook",
+          "name": "onlook",
+          "role": "AI-first live canvas (code-only Apache)",
+          "repo": "onlook-dev/onlook",
+          "repoUrl": "https://github.com/onlook-dev/onlook",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/onlook-dev/onlook.git"
+        }
+      ],
+      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- previz-browser-vfx claude"
+    },
+    {
+      "id": "desktop-tauri-gpu-studio",
+      "domain": "previz-desktop",
+      "title": "Desktop Tauri + Rust GPU studio",
+      "goal": "Air-gapped NDA local studio: Tauri shell, wgpu, local EXR/ProRes, local inference.",
+      "runtimes": [
+        "tauri-rust",
+        "cpp",
+        "python-cuda"
+      ],
+      "commercialSafeOnly": true,
+      "loadout": "previz-desktop-gpu",
+      "wiringOrder": [
+        "Tauri 2 + wgpu swapchain.",
+        "Keep plates on disk as EXR; OCIO view.",
+        "No cloud inference on NDA shows."
+      ],
+      "gotchas": [
+        "parley catalog id is linebender-parley.",
+        "Do not ship telemetry."
+      ],
+      "stack": [
+        {
+          "id": "tauri",
+          "name": "tauri",
+          "role": "Desktop shell",
+          "repo": "tauri-apps/tauri",
+          "repoUrl": "https://github.com/tauri-apps/tauri",
+          "license": "MIT OR Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "npm create tauri-app@latest"
+        },
+        {
+          "id": "wgpu",
+          "name": "gfx-rs/wgpu",
+          "role": "Native GPU",
+          "repo": "gfx-rs/wgpu",
+          "repoUrl": "https://github.com/gfx-rs/wgpu",
+          "license": "MIT / Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/gfx-rs/wgpu.git && read the README"
+        },
+        {
+          "id": "vello",
+          "name": "linebender/vello",
+          "role": "2D GPU",
+          "repo": "linebender/vello",
+          "repoUrl": "https://github.com/linebender/vello",
+          "license": "MIT / Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "cargo run -p vello_cpu_winit --release"
+        },
+        {
+          "id": "linebender-parley",
+          "name": "parley",
+          "role": "Rich text (Linebender Parley)",
+          "repo": "linebender/parley",
+          "repoUrl": "https://github.com/linebender/parley",
+          "license": "Apache-2.0 OR MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/linebender/parley.git"
+        },
+        {
+          "id": "warp",
+          "name": "NVIDIA/warp",
+          "role": "Local GPU sim / inference glue",
+          "repo": "NVIDIA/warp",
+          "repoUrl": "https://github.com/NVIDIA/warp",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "pip install warp-lang"
+        },
+        {
+          "id": "opencolorio",
+          "name": "AcademySoftwareFoundation/OpenColorIO",
+          "role": "Local ACES",
+          "repo": "AcademySoftwareFoundation/OpenColorIO",
+          "repoUrl": "https://github.com/AcademySoftwareFoundation/OpenColorIO",
+          "license": "BSD",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/AcademySoftwareFoundation/OpenColorIO.git && read the README"
+        },
+        {
+          "id": "oidn",
+          "name": "Open Image Denoise",
+          "role": "Local denoise",
+          "repo": "RenderKit/oidn",
+          "repoUrl": "https://github.com/RenderKit/oidn",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "No command; README covers drivers and builds"
+        }
+      ],
+      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- previz-desktop-gpu claude"
+    },
+    {
+      "id": "ios-pocket-arkit",
+      "domain": "previz-ios",
+      "title": "iOS Pocket ARKit/LiDAR scout-to-set",
+      "goal": "Scout on device with ARKit/LiDAR, send a product twin / set mesh into previz.",
+      "runtimes": [
+        "ios-arkit",
+        "browser-webgpu"
+      ],
+      "commercialSafeOnly": true,
+      "loadout": "previz-ios-pocket",
+      "wiringOrder": [
+        "Capture LiDAR + camera on iPhone; store metres.",
+        "Geo-anchor with CoreLocation.",
+        "Review splats in spark; align to OpenCities origin."
+      ],
+      "gotchas": [
+        "True LiDAR is device-only; Depth-Anything is a fill, not a survey."
+      ],
+      "stack": [
+        {
+          "id": "arkit",
+          "name": "arkit",
+          "role": "ARKit helpers",
+          "repo": "dyatko/arkit",
+          "repoUrl": "https://github.com/dyatko/arkit",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "npx arkit ; npm install arkit --save-dev ; yarn add arkit --dev"
+        },
+        {
+          "id": "arkit-corelocation",
+          "name": "ARKit-CoreLocation",
+          "role": "Geo-anchored scout",
+          "repo": "AndrewHartAR/ARKit-CoreLocation",
+          "repoUrl": "https://github.com/AndrewHartAR/ARKit-CoreLocation",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/AndrewHartAR/ARKit-CoreLocation.git"
+        },
+        {
+          "id": "droid-slam",
+          "name": "DROID-SLAM",
+          "role": "Fallback SLAM (desktop/research)",
+          "repo": "princeton-vl/DROID-SLAM",
+          "repoUrl": "https://github.com/princeton-vl/DROID-SLAM",
+          "license": "BSD-3-Clause",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/princeton-vl/DROID-SLAM.git"
+        },
+        {
+          "id": "depth-anything-v2",
+          "name": "Depth-Anything-V2",
+          "role": "Fill depth when LiDAR missing",
+          "repo": "DepthAnything/Depth-Anything-V2",
+          "repoUrl": "https://github.com/DepthAnything/Depth-Anything-V2",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/DepthAnything/Depth-Anything-V2 ; pip install -r requirements.txt ; python run.py"
+        },
+        {
+          "id": "spark",
+          "name": "sparkjsdev/spark",
+          "role": "Splat review in browser",
+          "repo": "sparkjsdev/spark",
+          "repoUrl": "https://github.com/sparkjsdev/spark",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "npm install @sparkjsdev/spark"
+        },
+        {
+          "id": "opencities",
+          "name": "opencities",
+          "role": "Drop scout into metre city",
+          "repo": "william-wei-zhu/opencities",
+          "repoUrl": "https://github.com/william-wei-zhu/opencities",
+          "license": "MIT (code; city data mostly ODbL)",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/william-wei-zhu/opencities && cd opencities && npm install ; or npm install opencities three"
+        }
+      ],
+      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- previz-ios-pocket claude"
+    },
+    {
+      "id": "spatial-audio-music",
+      "domain": "audio",
+      "title": "Spatial audio, foley, voice, AI music",
+      "goal": "Steam Audio in-engine, ACE-Step music, Chatterbox voice, keep licenses commercial-safe.",
+      "runtimes": [
+        "audio-dsp",
+        "python-cuda",
+        "unreal",
+        "godot"
+      ],
+      "commercialSafeOnly": true,
+      "loadout": "game-dev-engines",
+      "wiringOrder": [
+        "Integrate Steam Audio in Unreal or Godot.",
+        "Generate beds with ACE-Step; VO with Chatterbox.",
+        "Keep stems at 48 kHz; do not train on client VO without a deal."
+      ],
+      "gotchas": [
+        "Voice likeness rights are separate from the MIT/Apache code license."
+      ],
+      "stack": [
+        {
+          "id": "steam-audio",
+          "name": "steam-audio",
+          "role": "Spatial / occlusion",
+          "repo": "ValveSoftware/steam-audio",
+          "repoUrl": "https://github.com/ValveSoftware/steam-audio",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/ValveSoftware/steam-audio.git"
+        },
+        {
+          "id": "ace-step",
+          "name": "ACE-Step",
+          "role": "AI music (Apache-2.0)",
+          "repo": "ACE-Music/ACE-Step",
+          "repoUrl": "https://github.com/ACE-Music/ACE-Step",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/ace-step/ACE-Step.git"
+        },
+        {
+          "id": "ace-step-1-5",
+          "name": "ACE-Step 1.5",
+          "role": "ACE-Step 1.5 (MIT)",
+          "repo": "ACE-Music/ACE-Step-1.5",
+          "repoUrl": "https://github.com/ACE-Music/ACE-Step-1.5",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "curl -LsSf https://astral.sh/uv/install.sh | sh          # macOS / Linux"
+        },
+        {
+          "id": "chatterbox",
+          "name": "chatterbox",
+          "role": "Voice",
+          "repo": "resemble-ai/chatterbox",
+          "repoUrl": "https://github.com/resemble-ai/chatterbox",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "pip install chatterbox-tts ; pip install -e ."
+        }
+      ],
+      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- game-dev-engines claude"
+    },
+    {
+      "id": "live-virtual-production",
+      "domain": "virtual-production",
+      "title": "Live virtual production and stage control",
+      "goal": "Drive a live stage: Unreal/Cesium world, OTIO cameras, OCIO, Steam Audio, browser operator HUD.",
+      "runtimes": [
+        "unreal",
+        "browser-webgpu",
+        "audio-dsp"
+      ],
+      "commercialSafeOnly": false,
+      "loadout": "unreal-realistic-worlds",
+      "wiringOrder": [
+        "Lock world origin and color.",
+        "OTIO for every take.",
+        "HUD on a COOP/COEP origin if WebGPU."
+      ],
+      "gotchas": [
+        "Unreal Engine EULA for the engine binary; this stack is the open glue."
+      ],
+      "stack": [
+        {
+          "id": "cesium-unreal",
+          "name": "cesium-unreal",
+          "role": "Stage world / GIS",
+          "repo": "CesiumGS/cesium-unreal",
+          "repoUrl": "https://github.com/CesiumGS/cesium-unreal",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "Unreal: clone into your project Plugins/ folder and regenerate project files (per README): git clone https://github.com/CesiumGS/cesium-unreal.git Plugins/cesium-unreal"
+        },
+        {
+          "id": "opentimelineio",
+          "name": "AcademySoftwareFoundation/OpenTimelineIO",
+          "role": "Camera / take log",
+          "repo": "AcademySoftwareFoundation/OpenTimelineIO",
+          "repoUrl": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "python -m pip install opentimelineio"
+        },
+        {
+          "id": "opencolorio",
+          "name": "AcademySoftwareFoundation/OpenColorIO",
+          "role": "LED / camera ACES",
+          "repo": "AcademySoftwareFoundation/OpenColorIO",
+          "repoUrl": "https://github.com/AcademySoftwareFoundation/OpenColorIO",
+          "license": "BSD",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/AcademySoftwareFoundation/OpenColorIO.git && read the README"
+        },
+        {
+          "id": "steam-audio",
+          "name": "steam-audio",
+          "role": "Stage monitoring",
+          "repo": "ValveSoftware/steam-audio",
+          "repoUrl": "https://github.com/ValveSoftware/steam-audio",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/ValveSoftware/steam-audio.git"
+        },
+        {
+          "id": "rive-runtime",
+          "name": "rive-app/rive-runtime",
+          "role": "Operator HUD",
+          "repo": "rive-app/rive-runtime",
+          "repoUrl": "https://github.com/rive-app/rive-runtime",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/rive-app/rive-runtime.git and build per README / platform bindings (Apple, Android, Flutter, Unity, Unreal, Web)"
+        },
+        {
+          "id": "yjs",
+          "name": "yjs",
+          "role": "Multi-op collab state",
+          "repo": "yjs/yjs",
+          "repoUrl": "https://github.com/yjs/yjs",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "npm i yjs y-websocket"
+        }
+      ],
+      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- unreal-realistic-worlds claude"
+    },
+    {
+      "id": "webgpu-ocean-set",
+      "domain": "vfx-fluids",
+      "title": "WebGPU ocean and set extension",
+      "goal": "Put Intertidal water against an OpenCities harbour or TsubuNova spray cards.",
+      "runtimes": [
+        "browser-webgpu"
+      ],
+      "commercialSafeOnly": true,
+      "loadout": "previz-browser-vfx",
+      "wiringOrder": [
+        "Host Three.js scene in metres.",
+        "Intertidal as overlay; COOP/COEP.",
+        "Export flipbooks from TsubuNova for Unreal/Godot/Unity."
+      ],
+      "gotchas": [
+        "Chrome WebGPU; particle cap ~3M."
+      ],
+      "stack": [
+        {
+          "id": "intertidal",
+          "name": "Intertidal \u2014 Real-Time WebGPU Water & White-Water Fluid Simulation",
+          "role": "WebGPU ocean / foam",
+          "repo": "jeantimex/Intertidal",
+          "repoUrl": "https://github.com/jeantimex/Intertidal",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/jeantimex/Intertidal.git ; cd Intertidal/web ; npm install ; npm run dev"
+        },
+        {
+          "id": "opencities",
+          "name": "opencities",
+          "role": "Harbour / city metres",
+          "repo": "william-wei-zhu/opencities",
+          "repoUrl": "https://github.com/william-wei-zhu/opencities",
+          "license": "MIT (code; city data mostly ODbL)",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/william-wei-zhu/opencities && cd opencities && npm install ; or npm install opencities three"
+        },
+        {
+          "id": "tsubunova",
+          "name": "TsubuNova",
+          "role": "Spray cards / engine export",
+          "repo": "HarukiExplorer/TsubuNova",
+          "repoUrl": "https://github.com/HarukiExplorer/TsubuNova",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/HarukiExplorer/TsubuNova.git"
+        },
+        {
+          "id": "three.js",
+          "name": "mrdoob/three.js",
+          "role": "Host scene",
+          "repo": "mrdoob/three.js",
+          "repoUrl": "https://github.com/mrdoob/three.js",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone --depth=1 https://github.com/mrdoob/three.js.git (or npm install three)"
+        }
+      ],
+      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- previz-browser-vfx claude"
+    },
+    {
+      "id": "layout-text-stack",
+      "domain": "realtime-design",
+      "title": "Layout and rich text (Yoga, Parley, HarfBuzz)",
+      "goal": "Embed flexbox + rich text + shaping for HUD, comics, and design canvases.",
+      "runtimes": [
+        "browser-wasm",
+        "cpp",
+        "tauri-rust"
+      ],
+      "commercialSafeOnly": true,
+      "loadout": "previz-browser-vfx",
+      "wiringOrder": [
+        "Yoga or Taffy for boxes.",
+        "Parley + HarfBuzz for scripts (Arabic, CJK).",
+        "Vello to rasterize."
+      ],
+      "gotchas": [
+        "react/yoga is the current repo (formerly facebook/yoga)."
+      ],
+      "stack": [
+        {
+          "id": "yoga",
+          "name": "yoga",
+          "role": "Flexbox (react/yoga)",
+          "repo": "react/yoga",
+          "repoUrl": "https://github.com/react/yoga",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/react/yoga.git"
+        },
+        {
+          "id": "linebender-parley",
+          "name": "parley",
+          "role": "Rich text (Rust)",
+          "repo": "linebender/parley",
+          "repoUrl": "https://github.com/linebender/parley",
+          "license": "Apache-2.0 OR MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/linebender/parley.git"
+        },
+        {
+          "id": "harfbuzzjs",
+          "name": "harfbuzzjs",
+          "role": "Shaping WASM",
+          "repo": "harfbuzz/harfbuzzjs",
+          "repoUrl": "https://github.com/harfbuzz/harfbuzzjs",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "npm install harfbuzzjs"
+        },
+        {
+          "id": "taffy",
+          "name": "taffy",
+          "role": "Rust flex/grid",
+          "repo": "DioxusLabs/taffy",
+          "repoUrl": "https://github.com/DioxusLabs/taffy",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/DioxusLabs/taffy.git"
+        },
+        {
+          "id": "vello",
+          "name": "linebender/vello",
+          "role": "GPU 2D",
+          "repo": "linebender/vello",
+          "repoUrl": "https://github.com/linebender/vello",
+          "license": "MIT / Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "cargo run -p vello_cpu_winit --release"
+        }
+      ],
+      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- previz-browser-vfx claude"
+    },
+    {
+      "id": "react-visual-editors",
+      "domain": "realtime-design",
+      "title": "React visual editors (Puck, Quickdraw, Grida)",
+      "goal": "Ship an in-app visual editor without tldraw fees.",
+      "runtimes": [
+        "node",
+        "browser-wasm"
+      ],
+      "commercialSafeOnly": true,
+      "loadout": "previz-browser-vfx",
+      "wiringOrder": [
+        "Puck for structured pages; Quickdraw for freeform; Grida for design files.",
+        "Yjs room per document."
+      ],
+      "gotchas": [
+        "puckeditor/puck was measuredco/puck \u2014 install @puckeditor/core."
+      ],
+      "stack": [
+        {
+          "id": "puck",
+          "name": "puck",
+          "role": "React drag-and-drop pages",
+          "repo": "puckeditor/puck",
+          "repoUrl": "https://github.com/puckeditor/puck",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "npm i @puckeditor/core --save"
+        },
+        {
+          "id": "quickdraw",
+          "name": "quickdraw",
+          "role": "Infinite whiteboard SDK",
+          "repo": "quickdrawjs/quickdraw",
+          "repoUrl": "https://github.com/quickdrawjs/quickdraw",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "npm install @quickdrawjs/react"
+        },
+        {
+          "id": "grida",
+          "name": "grida",
+          "role": "Open design canvas",
+          "repo": "gridaco/grida",
+          "repoUrl": "https://github.com/gridaco/grida",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/gridaco/grida.git"
+        },
+        {
+          "id": "yjs",
+          "name": "yjs",
+          "role": "Collab",
+          "repo": "yjs/yjs",
+          "repoUrl": "https://github.com/yjs/yjs",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "npm i yjs y-websocket"
+        }
+      ],
+      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- previz-browser-vfx claude"
+    },
+    {
+      "id": "isometric-wargame",
+      "domain": "game-dev",
+      "title": "Isometric / wargame engine loadout",
+      "goal": "Isometric tactics or wargame with Godot/Jolt, Bone-2D, Rive HUD, Steam Audio.",
+      "runtimes": [
+        "godot",
+        "audio-dsp"
+      ],
+      "commercialSafeOnly": true,
+      "loadout": "game-dev-engines",
+      "wiringOrder": [
+        "Orthographic camera; tile in metres or a documented hex scale.",
+        "Bone-2D for units; Rive for UI.",
+        "Optional OpenCities underlay at true scale."
+      ],
+      "gotchas": [
+        "Do not mix hex-arbitrary units with OpenCities metres without a scale node."
+      ],
+      "stack": [
+        {
+          "id": "godot",
+          "name": "godotengine/godot",
+          "role": "Engine",
+          "repo": "godotengine/godot",
+          "repoUrl": "https://github.com/godotengine/godot",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "No command; README \"Getting the engine\": binary downloads from the Godot website, or compile from source"
+        },
+        {
+          "id": "joltphysics",
+          "name": "jrouwe/JoltPhysics",
+          "role": "Physics",
+          "repo": "jrouwe/JoltPhysics",
+          "repoUrl": "https://github.com/jrouwe/JoltPhysics",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/jrouwe/JoltPhysics.git && read the README"
+        },
+        {
+          "id": "bone-2d",
+          "name": "Bone-2D",
+          "role": "2D skeletal",
+          "repo": "iamgatz/Bone-2D",
+          "repoUrl": "https://github.com/iamgatz/Bone-2D",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/iamgatz/Bone-2D.git"
+        },
+        {
+          "id": "rive-runtime",
+          "name": "rive-app/rive-runtime",
+          "role": "HUD / briefing",
+          "repo": "rive-app/rive-runtime",
+          "repoUrl": "https://github.com/rive-app/rive-runtime",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/rive-app/rive-runtime.git and build per README / platform bindings (Apple, Android, Flutter, Unity, Unreal, Web)"
+        },
+        {
+          "id": "steam-audio",
+          "name": "steam-audio",
+          "role": "Spatial",
+          "repo": "ValveSoftware/steam-audio",
+          "repoUrl": "https://github.com/ValveSoftware/steam-audio",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/ValveSoftware/steam-audio.git"
+        },
+        {
+          "id": "opencities",
+          "name": "opencities",
+          "role": "Optional real-city board",
+          "repo": "william-wei-zhu/opencities",
+          "repoUrl": "https://github.com/william-wei-zhu/opencities",
+          "license": "MIT (code; city data mostly ODbL)",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/william-wei-zhu/opencities && cd opencities && npm install ; or npm install opencities three"
+        }
+      ],
+      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- game-dev-engines claude"
+    }
+  ]
+}

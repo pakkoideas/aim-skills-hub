@@ -1,0 +1,16 @@
+{
+  "name": "aim-skills-hub",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "registry": "python3 scripts/ingest_watchlist.py && python3 scripts/build_registry.py",
+    "install-data": "python3 scripts/build_install.py && python3 scripts/apply_watchlist_installs.py && python3 scripts/build_packs.py && python3 scripts/build_registry.py"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}

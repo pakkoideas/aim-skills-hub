@@ -1,0 +1,394 @@
+{
+  "updated": "2026-12-28",
+  "recipes": [
+    {
+      "id": "unreal-realistic-worlds",
+      "domain": "unreal-worldbuilding",
+      "title": "Unreal Engine realistic world-building",
+      "goal": "Build a georeferenced Unreal world from GIS/OSM, foliage, Lumen lighting, USD interchange, PCG, and photogrammetry/splats.",
+      "runtimes": ["unreal", "python-cuda", "cpp"],
+      "commercialSafeOnly": false,
+      "loadout": "unreal-realistic-worlds",
+      "stack": [
+        {"id": "unreal-engine-skills-for-claude", "role": "Unreal agent skills (MIT plugin)"},
+        {"id": "cesium-unreal", "role": "GIS / 3D Tiles georeference"},
+        {"id": "gaussiansplattingforunrealengine", "role": "Photogrammetry / Gaussian splats"},
+        {"id": "openvdb", "role": "Sparse volume / destruction caches"},
+        {"id": "materialx", "role": "Lookdev interchange"},
+        {"id": "opencolorio", "role": "ACES display pipeline"},
+        {"id": "opentimelineio", "role": "Editorial camera / shot interchange"},
+        {"id": "blendertools", "role": "Blender send-to-Unreal (Epic)"}
+      ],
+      "wiringOrder": [
+        "Install Unreal agent skills, then Cesium for Unreal with a known origin.",
+        "Ingest OSM / 3D Tiles; keep 1uu = 1cm or document the scale.",
+        "Bring MaterialX looks and OCIO ACES; lock OTIO for cameras.",
+        "Drop splat / photogrammetry last; Nanite + Lumen on the target GPU."
+      ],
+      "gotchas": [
+        "Epic Unreal Engine itself is EULA (fetch-from-source, not hub-bundled).",
+        "PrevizSetLink checklist: origin, georeference, PCG compile, OTIO camera, ACES still."
+      ]
+    },
+    {
+      "id": "godot-cpp-rust-games",
+      "domain": "game-dev",
+      "title": "Godot 4 / C++ / Rust game stack",
+      "goal": "Ship a Godot 4 game with Jolt physics, Slang shaders, 2D/3D rigging, and isometric/wargame options.",
+      "runtimes": ["godot", "cpp", "tauri-rust"],
+      "commercialSafeOnly": true,
+      "loadout": "game-dev-engines",
+      "stack": [
+        {"id": "godot", "role": "Godot 4 engine"},
+        {"id": "godot-cpp", "role": "C++ GDExtension"},
+        {"id": "joltphysics", "role": "Deterministic physics"},
+        {"id": "slang", "role": "Cross-API shaders"},
+        {"id": "bevy", "role": "Rust ECS alternative / tools"},
+        {"id": "bone-2d", "role": "2D skeletal (Spine 4.3 export)"},
+        {"id": "rive-runtime", "role": "2D motion / HUD"}
+      ],
+      "wiringOrder": [
+        "Start from Godot 4 + godot-cpp template.",
+        "Enable Jolt; keep physics in metres.",
+        "Author shaders in Slang; compile per backend.",
+        "2D characters via Bone-2D or Rive; keep MIT sources in-tree."
+      ],
+      "gotchas": [
+        "Godot MIT is hub-commercial-safe; Unreal EULA is not this recipe.",
+        "Bone-2D Spine export is a format bridge — Spine Editor itself is proprietary."
+      ]
+    },
+    {
+      "id": "blender-usd-character",
+      "domain": "3d-modeling-rigging",
+      "title": "3D modeling, sculpting, rigging, cloth, animal animation",
+      "goal": "Model and rig in Blender, interchange via OpenUSD/MaterialX, dress with Rocketbox humans, keep cloth/animal motion production-safe.",
+      "runtimes": ["blender", "python-cuda"],
+      "commercialSafeOnly": false,
+      "loadout": "3d-modeling-rigging",
+      "stack": [
+        {"id": "blender-skills", "role": "Blender agent skills (MIT)"},
+        {"id": "materialx", "role": "Lookdev"},
+        {"id": "microsoft-rocketbox", "role": "115 MIT rigged humans (archived)"},
+        {"id": "openvdb", "role": "Sculpt / volume caches"},
+        {"id": "intertidal", "role": "Water / cloth-adjacent foam ref"},
+        {"id": "blender", "role": "Blender app (GPL — fetch-from-source)"}
+      ],
+      "wiringOrder": [
+        "Install blender-skills; fetch Blender itself from source (GPL).",
+        "Lock looks in MaterialX; do not vendor Pixar OpenUSD (Tomorrow license).",
+        "Rocketbox for crowd/hero humans; credit MIT and note archived.",
+        "Export USD/glTF for Unreal or Godot."
+      ],
+      "gotchas": [
+        "Blender is GPL — fine to run, do not vendor.",
+        "Pixar OpenUSD is not commercial-safe on this hub."
+      ]
+    },
+    {
+      "id": "real-3d-cities",
+      "domain": "real-3d-cities",
+      "title": "Real 3D cities at scale",
+      "goal": "Load a real city at 1 unit = 1 metre with OpenCities / WorldKit, Three.js, and the @div8k hero-landmark cutout rule.",
+      "runtimes": ["browser-webgpu", "node", "tauri-rust"],
+      "commercialSafeOnly": false,
+      "loadout": "real-3d-cities",
+      "stack": [
+        {"id": "opencities", "role": "Open city tiles (MIT code, ODbL data)"},
+        {"id": "worldkit-harness", "role": "Agent OSM → 3D Tiles harness"},
+        {"id": "three.js", "role": "Runtime scene (metres)"},
+        {"id": "cesium-unreal", "role": "Optional Unreal georeference"},
+        {"id": "microsoft-rocketbox", "role": "Pedestrians"},
+        {"id": "asam-openx-assets", "role": "Vehicles (check per-model credits)"}
+      ],
+      "wiringOrder": [
+        "npm install opencities three; loadCity with metres.",
+        "Cut hero landmarks as named meshes.",
+        "WorldKit harness for survey/lidar truth; places/assets stay fetch-from-source.",
+        "Credit OSM / OpenCities / Philipp Comans as required."
+      ],
+      "gotchas": [
+        "ODbL on city data; do not vendor worldkit-places.",
+        "Builder portraits in OpenCities site/public/brand/builders are not licensed."
+      ]
+    },
+    {
+      "id": "procedural-vfx-fluids",
+      "domain": "vfx-fluids",
+      "title": "Procedural VFX, fluids, destruction, path tracing",
+      "goal": "Simulate fluids and destruction, denoise, and path-trace with Warp, OpenVDB, MoonRay, OIDN, and Intertidal.",
+      "runtimes": ["python-cuda", "cpp", "browser-webgpu"],
+      "commercialSafeOnly": true,
+      "loadout": "previz-desktop-gpu",
+      "stack": [
+        {"id": "warp", "role": "NVIDIA Warp GPU sim"},
+        {"id": "openvdb", "role": "Volume / destruction caches"},
+        {"id": "openmoonray", "role": "Production path tracer"},
+        {"id": "oidn", "role": "Open Image Denoise"},
+        {"id": "intertidal", "role": "Browser WebGPU water"},
+        {"id": "tsubunova", "role": "Offline-in-browser particle VFX"}
+      ],
+      "wiringOrder": [
+        "Prototype in Warp; cache OpenVDB.",
+        "Beauty in MoonRay; OIDN denoise.",
+        "Interactive water in Intertidal (COOP/COEP); TsubuNova for flipbooks / engine export."
+      ],
+      "gotchas": [
+        "MoonRay and Warp need a real GPU; browser path is Intertidal / TsubuNova.",
+        "SharedArrayBuffer needs COOP/COEP."
+      ]
+    },
+    {
+      "id": "film-color-editorial",
+      "domain": "color-editorial",
+      "title": "Film color science, editorial interchange, finishing",
+      "goal": "ACES/OCIO display, OTIO timelines, MaterialX looks for finishing.",
+      "runtimes": ["cpp", "python-cuda", "node"],
+      "commercialSafeOnly": true,
+      "loadout": "previz-desktop-gpu",
+      "stack": [
+        {"id": "opencolorio", "role": "Color management"},
+        {"id": "opencolorio-config-aces", "role": "ACES configs"},
+        {"id": "opentimelineio", "role": "Editorial interchange"},
+        {"id": "materialx", "role": "Lookdev"}
+      ],
+      "wiringOrder": [
+        "Adopt ACES config from opencolorio-config-aces.",
+        "Round-trip shots in OTIO.",
+        "Lock looks in MaterialX before engine ingest."
+      ],
+      "gotchas": ["Do not bake display-referred sRGB into linear EXR plates."]
+    },
+    {
+      "id": "browser-realtime-vfx-nle",
+      "domain": "previz-browser",
+      "title": "Browser real-time VFX and NLE",
+      "goal": "Edit, track, segment, and depth-grade in the browser with mediabunny, OpenCut/freecut, Grounded-SAM-2, AllTracker, Depth-Anything-V2, TypeGPU, spark.",
+      "runtimes": ["browser-webgpu", "browser-wasm", "node"],
+      "commercialSafeOnly": false,
+      "loadout": "previz-browser-vfx",
+      "stack": [
+        {"id": "mediabunny", "role": "Media decode / mux (MPL-2.0)"},
+        {"id": "opencut", "role": "Open NLE"},
+        {"id": "freecut", "role": "Lightweight cut"},
+        {"id": "grounded-sam-2", "role": "Prompted segmentation"},
+        {"id": "alltracker", "role": "Point tracking"},
+        {"id": "depth-anything-v2", "role": "Monocular depth"},
+        {"id": "typegpu", "role": "Typed WGSL"},
+        {"id": "spark", "role": "Splat playback"}
+      ],
+      "wiringOrder": [
+        "Cut in OpenCut/freecut; decode with mediabunny under MPL file rules.",
+        "Track + segment + depth as separate passes.",
+        "Composite splats in spark; shade with TypeGPU."
+      ],
+      "gotchas": [
+        "mediabunny is MPL-2.0 file copyleft — do not vendor.",
+        "COOP/COEP for threaded decode."
+      ]
+    },
+    {
+      "id": "browser-realtime-design",
+      "domain": "realtime-design",
+      "title": "Browser real-time design and collaborative canvas",
+      "goal": "Infinite canvas + layout + CRDT collab with open-pencil, Grida, gpucanvas, Vello, Taffy, Yjs, Rive.",
+      "runtimes": ["browser-webgpu", "browser-wasm", "node"],
+      "commercialSafeOnly": true,
+      "loadout": "previz-browser-vfx",
+      "stack": [
+        {"id": "open-pencil", "role": "Open pencil / sketch canvas"},
+        {"id": "grida", "role": "Open design canvas"},
+        {"id": "gpucanvas", "role": "WebGPU infinite DOM canvas"},
+        {"id": "vello", "role": "GPU 2D renderer (Rust)"},
+        {"id": "taffy", "role": "Flex/grid layout (Rust)"},
+        {"id": "yjs", "role": "CRDT collab"},
+        {"id": "rive-runtime", "role": "Interactive 2D"},
+        {"id": "onlook", "role": "AI-first live canvas (code-only Apache)"}
+      ],
+      "wiringOrder": [
+        "Pick Grida or open-pencil for authoring; gpucanvas when DOM count is huge.",
+        "Layout with Taffy/Yoga; draw with Vello on native.",
+        "Yjs for multiplayer; Rive for motion HUD.",
+        "Onlook: STUDIO_TELEMETRY=0; no brand assets."
+      ],
+      "gotchas": ["gpucanvas WebGPU needs Chrome 157+.", "Onlook Apache carve-out on icons/sounds."]
+    },
+    {
+      "id": "desktop-tauri-gpu-studio",
+      "domain": "previz-desktop",
+      "title": "Desktop Tauri + Rust GPU studio",
+      "goal": "Air-gapped NDA local studio: Tauri shell, wgpu, local EXR/ProRes, local inference.",
+      "runtimes": ["tauri-rust", "cpp", "python-cuda"],
+      "commercialSafeOnly": true,
+      "loadout": "previz-desktop-gpu",
+      "stack": [
+        {"id": "tauri", "role": "Desktop shell"},
+        {"id": "wgpu", "role": "Native GPU"},
+        {"id": "vello", "role": "2D GPU"},
+        {"id": "linebender-parley", "role": "Rich text (Linebender Parley)"},
+        {"id": "warp", "role": "Local GPU sim / inference glue"},
+        {"id": "opencolorio", "role": "Local ACES"},
+        {"id": "oidn", "role": "Local denoise"}
+      ],
+      "wiringOrder": [
+        "Tauri 2 + wgpu swapchain.",
+        "Keep plates on disk as EXR; OCIO view.",
+        "No cloud inference on NDA shows."
+      ],
+      "gotchas": ["parley catalog id is linebender-parley.", "Do not ship telemetry."]
+    },
+    {
+      "id": "ios-pocket-arkit",
+      "domain": "previz-ios",
+      "title": "iOS Pocket ARKit/LiDAR scout-to-set",
+      "goal": "Scout on device with ARKit/LiDAR, send a product twin / set mesh into previz.",
+      "runtimes": ["ios-arkit", "browser-webgpu"],
+      "commercialSafeOnly": true,
+      "loadout": "previz-ios-pocket",
+      "stack": [
+        {"id": "arkit", "role": "ARKit helpers"},
+        {"id": "arkit-corelocation", "role": "Geo-anchored scout"},
+        {"id": "droid-slam", "role": "Fallback SLAM (desktop/research)"},
+        {"id": "depth-anything-v2", "role": "Fill depth when LiDAR missing"},
+        {"id": "spark", "role": "Splat review in browser"},
+        {"id": "opencities", "role": "Drop scout into metre city"}
+      ],
+      "wiringOrder": [
+        "Capture LiDAR + camera on iPhone; store metres.",
+        "Geo-anchor with CoreLocation.",
+        "Review splats in spark; align to OpenCities origin."
+      ],
+      "gotchas": ["True LiDAR is device-only; Depth-Anything is a fill, not a survey."]
+    },
+    {
+      "id": "spatial-audio-music",
+      "domain": "audio",
+      "title": "Spatial audio, foley, voice, AI music",
+      "goal": "Steam Audio in-engine, ACE-Step music, Chatterbox voice, keep licenses commercial-safe.",
+      "runtimes": ["audio-dsp", "python-cuda", "unreal", "godot"],
+      "commercialSafeOnly": true,
+      "loadout": "game-dev-engines",
+      "stack": [
+        {"id": "steam-audio", "role": "Spatial / occlusion"},
+        {"id": "ace-step", "role": "AI music (Apache-2.0)"},
+        {"id": "ace-step-1-5", "role": "ACE-Step 1.5 (MIT)"},
+        {"id": "chatterbox", "role": "Voice"}
+      ],
+      "wiringOrder": [
+        "Integrate Steam Audio in Unreal or Godot.",
+        "Generate beds with ACE-Step; VO with Chatterbox.",
+        "Keep stems at 48 kHz; do not train on client VO without a deal."
+      ],
+      "gotchas": ["Voice likeness rights are separate from the MIT/Apache code license."]
+    },
+    {
+      "id": "live-virtual-production",
+      "domain": "virtual-production",
+      "title": "Live virtual production and stage control",
+      "goal": "Drive a live stage: Unreal/Cesium world, OTIO cameras, OCIO, Steam Audio, browser operator HUD.",
+      "runtimes": ["unreal", "browser-webgpu", "audio-dsp"],
+      "commercialSafeOnly": false,
+      "loadout": "unreal-realistic-worlds",
+      "stack": [
+        {"id": "cesium-unreal", "role": "Stage world / GIS"},
+        {"id": "opentimelineio", "role": "Camera / take log"},
+        {"id": "opencolorio", "role": "LED / camera ACES"},
+        {"id": "steam-audio", "role": "Stage monitoring"},
+        {"id": "rive-runtime", "role": "Operator HUD"},
+        {"id": "yjs", "role": "Multi-op collab state"}
+      ],
+      "wiringOrder": [
+        "Lock world origin and color.",
+        "OTIO for every take.",
+        "HUD on a COOP/COEP origin if WebGPU."
+      ],
+      "gotchas": ["Unreal Engine EULA for the engine binary; this stack is the open glue."]
+    },
+    {
+      "id": "webgpu-ocean-set",
+      "domain": "vfx-fluids",
+      "title": "WebGPU ocean and set extension",
+      "goal": "Put Intertidal water against an OpenCities harbour or TsubuNova spray cards.",
+      "runtimes": ["browser-webgpu"],
+      "commercialSafeOnly": true,
+      "loadout": "previz-browser-vfx",
+      "stack": [
+        {"id": "intertidal", "role": "WebGPU ocean / foam"},
+        {"id": "opencities", "role": "Harbour / city metres"},
+        {"id": "tsubunova", "role": "Spray cards / engine export"},
+        {"id": "three.js", "role": "Host scene"}
+      ],
+      "wiringOrder": [
+        "Host Three.js scene in metres.",
+        "Intertidal as overlay; COOP/COEP.",
+        "Export flipbooks from TsubuNova for Unreal/Godot/Unity."
+      ],
+      "gotchas": ["Chrome WebGPU; particle cap ~3M."]
+    },
+    {
+      "id": "layout-text-stack",
+      "domain": "realtime-design",
+      "title": "Layout and rich text (Yoga, Parley, HarfBuzz)",
+      "goal": "Embed flexbox + rich text + shaping for HUD, comics, and design canvases.",
+      "runtimes": ["browser-wasm", "cpp", "tauri-rust"],
+      "commercialSafeOnly": true,
+      "loadout": "previz-browser-vfx",
+      "stack": [
+        {"id": "yoga", "role": "Flexbox (react/yoga)"},
+        {"id": "linebender-parley", "role": "Rich text (Rust)"},
+        {"id": "harfbuzzjs", "role": "Shaping WASM"},
+        {"id": "taffy", "role": "Rust flex/grid"},
+        {"id": "vello", "role": "GPU 2D"}
+      ],
+      "wiringOrder": [
+        "Yoga or Taffy for boxes.",
+        "Parley + HarfBuzz for scripts (Arabic, CJK).",
+        "Vello to rasterize."
+      ],
+      "gotchas": ["react/yoga is the current repo (formerly facebook/yoga)."]
+    },
+    {
+      "id": "react-visual-editors",
+      "domain": "realtime-design",
+      "title": "React visual editors (Puck, Quickdraw, Grida)",
+      "goal": "Ship an in-app visual editor without tldraw fees.",
+      "runtimes": ["node", "browser-wasm"],
+      "commercialSafeOnly": true,
+      "loadout": "previz-browser-vfx",
+      "stack": [
+        {"id": "puck", "role": "React drag-and-drop pages"},
+        {"id": "quickdraw", "role": "Infinite whiteboard SDK"},
+        {"id": "grida", "role": "Open design canvas"},
+        {"id": "yjs", "role": "Collab"}
+      ],
+      "wiringOrder": [
+        "Puck for structured pages; Quickdraw for freeform; Grida for design files.",
+        "Yjs room per document."
+      ],
+      "gotchas": ["puckeditor/puck was measuredco/puck — install @puckeditor/core."]
+    },
+    {
+      "id": "isometric-wargame",
+      "domain": "game-dev",
+      "title": "Isometric / wargame engine loadout",
+      "goal": "Isometric tactics or wargame with Godot/Jolt, Bone-2D, Rive HUD, Steam Audio.",
+      "runtimes": ["godot", "audio-dsp"],
+      "commercialSafeOnly": true,
+      "loadout": "game-dev-engines",
+      "stack": [
+        {"id": "godot", "role": "Engine"},
+        {"id": "joltphysics", "role": "Physics"},
+        {"id": "bone-2d", "role": "2D skeletal"},
+        {"id": "rive-runtime", "role": "HUD / briefing"},
+        {"id": "steam-audio", "role": "Spatial"},
+        {"id": "opencities", "role": "Optional real-city board"}
+      ],
+      "wiringOrder": [
+        "Orthographic camera; tile in metres or a documented hex scale.",
+        "Bone-2D for units; Rive for UI.",
+        "Optional OpenCities underlay at true scale."
+      ],
+      "gotchas": ["Do not mix hex-arbitrary units with OpenCities metres without a scale node."]
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "packs": [
+    {
+      "id": "unreal-realistic-worlds",
+      "name": "Unreal Realistic Worlds",
+      "summary": "Georeferenced Unreal worlds: Cesium GIS, splats, OpenVDB, MaterialX, OCIO, OTIO. Engine binary stays fetch-from-source (EULA).",
+      "entryIds": [
+        "unreal-engine-skills-for-claude",
+        "cesium-unreal",
+        "gaussiansplattingforunrealengine",
+        "openvdb",
+        "materialx",
+        "opencolorio",
+        "opentimelineio",
+        "blendertools",
+        "oidn",
+        "slang"
+      ],
+      "addonIds": ["unreal-engine", "openusd", "blender"]
+    },
+    {
+      "id": "game-dev-engines",
+      "name": "Game Dev Engines",
+      "summary": "Godot 4, Jolt, Slang, Bevy, Bone-2D, Rive, Steam Audio, ACE-Step, Chatterbox for games and wargames.",
+      "entryIds": [
+        "godot",
+        "godot-cpp",
+        "joltphysics",
+        "slang",
+        "bevy",
+        "bone-2d",
+        "rive-runtime",
+        "steam-audio",
+        "ace-step",
+        "ace-step-1-5",
+        "chatterbox",
+        "tsubunova"
+      ],
+      "addonIds": []
+    },
+    {
+      "id": "3d-modeling-rigging",
+      "name": "3D Modeling & Rigging",
+      "summary": "Blender skills, MaterialX, Rocketbox humans, OpenVDB, TsubuNova VFX. Blender app is GPL fetch-from-source.",
+      "entryIds": [
+        "blender-skills",
+        "materialx",
+        "microsoft-rocketbox",
+        "openvdb",
+        "intertidal",
+        "tsubunova",
+        "bone-2d"
+      ],
+      "addonIds": ["blender", "openusd"]
+    },
+    {
+      "id": "real-3d-cities",
+      "name": "Real 3D Cities",
+      "summary": "OpenCities + WorldKit harness + Three.js at 1 unit = 1m. ODbL city data and CC-BY assets stay fetch-from-source.",
+      "entryIds": [
+        "opencities",
+        "worldkit-harness",
+        "three.js",
+        "cesium-unreal",
+        "microsoft-rocketbox",
+        "asam-openx-assets"
+      ],
+      "addonIds": ["worldkit-places", "worldkit-assets", "true-scale-earth"]
+    },
+    {
+      "id": "previz-browser-vfx",
+      "name": "Previz Browser VFX",
+      "summary": "Browser NLE, tracking, depth, WebGPU canvases, Grida/Puck/Quickdraw, Intertidal, TypeGPU, spark.",
+      "entryIds": [
+        "opencut",
+        "freecut",
+        "grounded-sam-2",
+        "alltracker",
+        "depth-anything-v2",
+        "typegpu",
+        "spark",
+        "grida",
+        "gpucanvas",
+        "puck",
+        "quickdraw",
+        "onlook",
+        "vgpu",
+        "open-pencil",
+        "yjs",
+        "rive-runtime",
+        "intertidal",
+        "yoga",
+        "harfbuzzjs",
+        "linebender-parley"
+      ],
+      "addonIds": ["mediabunny"]
+    },
+    {
+      "id": "previz-desktop-gpu",
+      "name": "Previz Desktop GPU",
+      "summary": "Tauri + wgpu + Warp + MoonRay + OIDN + OCIO for air-gapped NDA finishing.",
+      "entryIds": [
+        "tauri",
+        "wgpu",
+        "vello",
+        "linebender-parley",
+        "warp",
+        "openmoonray",
+        "oidn",
+        "opencolorio",
+        "opencolorio-config-aces",
+        "opentimelineio",
+        "materialx",
+        "openvdb"
+      ],
+      "addonIds": []
+    },
+    {
+      "id": "previz-ios-pocket",
+      "name": "Previz iOS Pocket",
+      "summary": "ARKit/LiDAR scout-to-set: device capture, CoreLocation, depth fill, splat review, metre city drop-in.",
+      "entryIds": [
+        "arkit",
+        "arkit-corelocation",
+        "droid-slam",
+        "depth-anything-v2",
+        "spark",
+        "opencities",
+        "supersplat"
+      ],
+      "addonIds": []
+    }
+  ]
+}

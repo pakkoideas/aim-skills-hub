@@ -1,0 +1,82 @@
+{
+  "updated": "2026-12-28",
+  "shaders": [
+    {
+      "id": "typegpu-wgsl",
+      "title": "TypeGPU WGSL nodes",
+      "runtime": "browser-webgpu",
+      "skill": "typegpu",
+      "use": "Typed WGSL pipelines for AIM browser previz and HUD glass.",
+      "install": "npm install typegpu"
+    },
+    {
+      "id": "vgpu-modules",
+      "title": "vgpu shader / tensor modules",
+      "runtime": "browser-webgpu",
+      "skill": "vgpu",
+      "use": "Cross-runtime WebGPU shaders, 3D scenes, and GPU tensors.",
+      "install": "pnpm add vgpu"
+    },
+    {
+      "id": "spark-gaussian",
+      "title": "spark 3D Gaussian splats",
+      "runtime": "browser-webgpu",
+      "skill": "spark",
+      "use": "Real-time splat playback in the browser for scout plates.",
+      "install": "npm install @sparkjsdev/spark"
+    },
+    {
+      "id": "slang-cross",
+      "title": "Slang cross-compile",
+      "runtime": "cpp",
+      "skill": "slang",
+      "use": "One shader source to SPIR-V / DXIL / Metal / WGSL for Unreal, Godot, and WebGPU.",
+      "install": "git clone https://github.com/shader-slang/slang.git"
+    },
+    {
+      "id": "intertidal-webgpu-foam",
+      "title": "Intertidal WebGPU foam",
+      "runtime": "browser-webgpu",
+      "skill": "intertidal",
+      "use": "PIC/APIC and SPH white-water up to ~3M particles.",
+      "install": "git clone https://github.com/jeantimex/Intertidal.git ; cd Intertidal/web ; npm install ; npm run dev"
+    }
+  ],
+  "color": [
+    {
+      "id": "aces-ocio",
+      "title": "ACES via OpenColorIO",
+      "skill": "opencolorio",
+      "use": "Display-referred vs scene-referred ACES 1.3 / 2.0 configs for Unreal, Blender, and browser EXR.",
+      "config": "opencolorio-config-aces"
+    },
+    {
+      "id": "materialx-lookdev",
+      "title": "MaterialX lookdev",
+      "skill": "materialx",
+      "use": "Share looks across Blender, Unreal, MoonRay, and glTF."
+    }
+  ],
+  "workflows": [
+    {
+      "id": "multi-agent-editorial",
+      "title": "Multi-agent editorial interchange",
+      "skills": ["opentimelineio", "opencolorio", "mediabunny", "opencut", "freecut"],
+      "steps": [
+        "Lock picture in OpenTimelineIO.",
+        "Grade through OCIO ACES.",
+        "Conform in the browser with mediabunny / OpenCut when the suite is air-gapped."
+      ]
+    },
+    {
+      "id": "metre-city",
+      "title": "Metre-true city load",
+      "skills": ["opencities", "worldkit-harness", "three.js"],
+      "steps": [
+        "1 unit = 1 metre.",
+        "Cut hero landmarks as named meshes.",
+        "Keep OSM-derived data ODbL-attributed."
+      ]
+    }
+  ]
+}
