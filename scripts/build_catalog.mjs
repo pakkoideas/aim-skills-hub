@@ -130,6 +130,16 @@ function copyAgentBrain() {
   }
 }
 
+function copyHubExtras() {
+  // Extra catalog files that are not skills (e.g. the Previz Sim Studio library).
+  const src = join(ROOT, "data", "hub-extras", "catalog");
+  if (!existsSync(src)) return;
+  mkdirSync(CATALOG, { recursive: true });
+  for (const name of readdirSync(src)) {
+    writeFileSync(join(CATALOG, name), readFileSync(join(src, name)));
+  }
+}
+
 function compactRecord(skill, shardId, shardIndex) {
   const presetRuntimes = Array.isArray(skill.runtimes) ? skill.runtimes.filter((r) => RUNTIMES.includes(r)) : [];
   const runtimes = presetRuntimes.length ? [...new Set([...presetRuntimes, ...inferRuntimes(skill)])] : inferRuntimes(skill);
@@ -225,6 +235,7 @@ export function writeCatalog(payload) {
   const byRegistryIndex = Object.fromEntries(REGISTRIES.map((name) => [name, []]));
   const byRuntimeIndex = Object.fromEntries(RUNTIMES.map((name) => [name, []]));
   copyAgentBrain();
+  copyHubExtras();
 
   const shardDir = join(CATALOG, "shards");
   if (existsSync(shardDir)) {
@@ -385,6 +396,9 @@ export function writeCatalog(payload) {
       fieldNotes: "/catalog/field-notes.json",
       shadersLutsWorkflows: "/catalog/shaders-luts-workflows.json",
       byRuntime: "/catalog/index/by-runtime.json",
+      simLibrary: "/catalog/sim-library.json",
+      simTypeSchema: "/catalog/sim-type.schema.json",
+      simLibraryReadme: "/catalog/sim-library-README.md",
     },
     editingStyles: payload.editingStyles || [],
     competitorIntel: payload.competitorIntel || [],
@@ -413,6 +427,8 @@ export function writeCatalog(payload) {
     "Agent onboarding: /AGENTS.md",
     "On-demand router: /aim-skills-mcp.mjs",
     "Router installer: /router.sh",
+    "",
+    "Sim Studio library: /catalog/sim-library.json holds 353 sim types with presets and controls (guide: /catalog/sim-library-README.md). Custom sim types follow /catalog/sim-type.schema.json. MCP tool: get_sim_preset({ query, preset? }). Not counted as skills.",
     "",
     "Do not dump /skills.json into context. Prefer Agent Brain v2:",
     "- /catalog/recipes.json",

@@ -1,0 +1,922 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://pakkoideas.github.io/aim-skills-hub/catalog/sim-type.schema.json",
+ "title": "Previz Sim Studio user-built sim type",
+ "description": "A sim type built by a user or studio in the Previz Sim Studio. Custom types use the same fields as built-in entries in sim-library.json, plus layers, physical materials, validation and provenance, so they load in the preset browser like built-ins. Units are metres, seconds, kilograms and degrees Celsius.",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "id",
+  "name",
+  "version",
+  "kind",
+  "category",
+  "description",
+  "layers",
+  "controls",
+  "presets",
+  "provenance"
+ ],
+ "properties": {
+  "schema_version": {
+   "type": "string",
+   "const": "1.0.0"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^custom-[a-z0-9]+(-[a-z0-9]+)*$",
+   "description": "Custom ids start with custom- so they never clash with built-in ids."
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1
+  },
+  "version": {
+   "type": "string",
+   "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+   "description": "Semantic version. Every save makes a new version; older versions stay available."
+  },
+  "kind": {
+   "type": "string",
+   "enum": [
+    "custom"
+   ]
+  },
+  "category": {
+   "type": "string",
+   "description": "One of the sim-library category labels, or a studio category name."
+  },
+  "family": {
+   "type": "string",
+   "description": "Solver family used for universal slider mapping, for example water, smoke, cloth, destruction."
+  },
+  "description": {
+   "type": "string"
+  },
+  "based_on": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Built-in or custom sim type id this one started from, or null for blank."
+  },
+  "tags": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "units": {
+   "type": "object",
+   "properties": {
+    "length": {
+     "const": "m"
+    },
+    "time": {
+     "const": "s"
+    },
+    "mass": {
+     "const": "kg"
+    },
+    "temperature": {
+     "const": "C"
+    }
+   },
+   "additionalProperties": false
+  },
+  "layers": {
+   "type": "array",
+   "minItems": 1,
+   "description": "One or more layers. A single layer is a plain sim; several layers make a combined effect such as lava plus smoke plus embers plus a wet ground mark.",
+   "items": {
+    "$ref": "#/$defs/layer"
+   }
+  },
+  "links": {
+   "type": "array",
+   "description": "Linked emitters and drivers between layers.",
+   "items": {
+    "$ref": "#/$defs/link"
+   }
+  },
+  "materials": {
+   "type": "array",
+   "description": "Physical materials used by the layers, in real units.",
+   "items": {
+    "$ref": "#/$defs/material"
+   }
+  },
+  "controls": {
+   "type": "array",
+   "minItems": 3,
+   "description": "Simple sliders shown on top, including the universal sliders the type uses.",
+   "items": {
+    "$ref": "#/$defs/control"
+   }
+  },
+  "presets": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/preset"
+   }
+  },
+  "solver_preview": {
+   "type": "string",
+   "description": "Hub catalog id of the browser preview tool for the main layer."
+  },
+  "solver_bake": {
+   "type": "string",
+   "description": "Hub catalog id of the full-bake tool for the main layer."
+  },
+  "houdini_bridge": {
+   "type": "boolean",
+   "description": "True if the type can also be sent to a licensed Houdini through fxhoudinimcp."
+  },
+  "renderer_hint": {
+   "type": "string"
+  },
+  "plate_interactions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "difficulty": {
+   "type": "string",
+   "enum": [
+    "easy",
+    "medium",
+    "hard"
+   ]
+  },
+  "emitters": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/emitter"
+   }
+  },
+  "colliders": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/collider"
+   }
+  },
+  "fields": {
+   "type": "array",
+   "description": "Forces and painted fields such as wind paths, stick maps and wet maps.",
+   "items": {
+    "$ref": "#/$defs/field"
+   }
+  },
+  "node_graph": {
+   "$ref": "#/$defs/nodeGraph"
+  },
+  "timing": {
+   "type": "object",
+   "properties": {
+    "start_s": {
+     "type": "number"
+    },
+    "end_s": {
+     "type": "number"
+    },
+    "fps": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "preroll_s": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Simulation time run before the first frame so the sim starts settled."
+    },
+    "sound_sync": {
+     "type": "boolean",
+     "description": "True if layer timing follows the soundtrack, as TsubuNova does."
+    }
+   }
+  },
+  "validation": {
+   "$ref": "#/$defs/validation"
+  },
+  "sharing": {
+   "type": "object",
+   "properties": {
+    "scope": {
+     "type": "string",
+     "enum": [
+      "user",
+      "project",
+      "studio"
+     ]
+    },
+    "owner": {
+     "type": "string"
+    },
+    "projects": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "provenance": {
+   "$ref": "#/$defs/provenance"
+  }
+ },
+ "additionalProperties": false,
+ "$defs": {
+  "layer": {
+   "type": "object",
+   "required": [
+    "id",
+    "source_type",
+    "role"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "source_type": {
+     "type": "string",
+     "description": "Built-in sim-library id, another custom id, or blank."
+    },
+    "source_preset": {
+     "type": "string"
+    },
+    "role": {
+     "type": "string",
+     "enum": [
+      "primary",
+      "secondary",
+      "emission",
+      "interaction",
+      "camera",
+      "sound"
+     ]
+    },
+    "enabled": {
+     "type": "boolean",
+     "default": true
+    },
+    "solver_preview": {
+     "type": "string"
+    },
+    "solver_bake": {
+     "type": "string"
+    },
+    "material": {
+     "type": "string",
+     "description": "Id of an entry in materials."
+    },
+    "settings": {
+     "type": "object",
+     "description": "Control values for this layer, keyed by control name.",
+     "additionalProperties": {
+      "type": [
+       "number",
+       "string",
+       "boolean"
+      ]
+     }
+    },
+    "seed": {
+     "type": "integer"
+    },
+    "start_s": {
+     "type": "number"
+    },
+    "end_s": {
+     "type": "number"
+    },
+    "opacity": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "blend": {
+     "type": "string",
+     "enum": [
+      "normal",
+      "add",
+      "screen",
+      "multiply"
+     ]
+    },
+    "outputs": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "volume",
+       "mesh",
+       "particles",
+       "wet_map",
+       "mark_map",
+       "scorch_map",
+       "debris",
+       "camera_shake",
+       "sound"
+      ]
+     }
+    }
+   },
+   "additionalProperties": false
+  },
+  "link": {
+   "type": "object",
+   "required": [
+    "from_layer",
+    "to_layer",
+    "drives"
+   ],
+   "properties": {
+    "from_layer": {
+     "type": "string"
+    },
+    "to_layer": {
+     "type": "string"
+    },
+    "drives": {
+     "type": "string",
+     "enum": [
+      "emitter_position",
+      "emitter_rate",
+      "collision",
+      "temperature",
+      "wet_map",
+      "velocity_field",
+      "timing",
+      "break_event"
+     ]
+    },
+    "strength": {
+     "type": "number"
+    },
+    "delay_s": {
+     "type": "number"
+    }
+   },
+   "additionalProperties": false
+  },
+  "material": {
+   "type": "object",
+   "required": [
+    "id",
+    "name"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "matched_from": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Id from the sim-library materials list when picked with 'match a real material'."
+    },
+    "density_kg_m3": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "dynamic_viscosity_pa_s": {
+     "type": "number",
+     "minimum": 0
+    },
+    "surface_tension_n_m": {
+     "type": "number",
+     "minimum": 0
+    },
+    "temperature_c": {
+     "type": "number"
+    },
+    "friction_static": {
+     "type": "number",
+     "minimum": 0
+    },
+    "friction_sliding": {
+     "type": "number",
+     "minimum": 0
+    },
+    "restitution": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "Elasticity as bounce, 0 to 1."
+    },
+    "youngs_modulus_pa": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Elasticity as stiffness."
+    },
+    "tear_strength": {
+     "type": "number",
+     "minimum": 0
+    },
+    "tear_strength_unit": {
+     "type": "string",
+     "description": "For example N for Elmendorf tear (ASTM D1424), or N/m."
+    },
+    "angle_of_repose_deg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 90
+    },
+    "source": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source_status": {
+     "type": "string",
+     "enum": [
+      "reference table",
+      "typical range",
+      "measured by user",
+      "test method only",
+      "needs measurement",
+      "artist choice"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "control": {
+   "type": "object",
+   "required": [
+    "name",
+    "label",
+    "min",
+    "max",
+    "default"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string",
+     "description": "Plain label for directors."
+    },
+    "min": {
+     "type": "number"
+    },
+    "max": {
+     "type": "number"
+    },
+    "default": {
+     "type": "number"
+    },
+    "unit": {
+     "type": "string"
+    },
+    "universal": {
+     "type": "string",
+     "enum": [
+      "scale",
+      "speed_time",
+      "amount",
+      "wind",
+      "gravity",
+      "detail_quality",
+      "randomness_seed",
+      "interaction_strength",
+      "color_look",
+      "lifespan"
+     ]
+    },
+    "targets": {
+     "type": "array",
+     "description": "Layer settings this slider moves.",
+     "items": {
+      "type": "object",
+      "required": [
+       "layer",
+       "setting"
+      ],
+      "properties": {
+       "layer": {
+        "type": "string"
+       },
+       "setting": {
+        "type": "string"
+       },
+       "multiplier": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "keyframes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "time_s",
+       "value"
+      ],
+      "properties": {
+       "time_s": {
+        "type": "number"
+       },
+       "value": {
+        "type": "number"
+       },
+       "request_text": {
+        "type": "string",
+        "description": "The spoken or typed request that created this keyframe, if any."
+       }
+      }
+     }
+    }
+   }
+  },
+  "preset": {
+   "type": "object",
+   "required": [
+    "name",
+    "values"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "values": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number"
+     }
+    },
+    "thumbnail": {
+     "type": "string",
+     "description": "Path or URL of the live thumbnail preview."
+    }
+   }
+  },
+  "emitter": {
+   "type": "object",
+   "required": [
+    "id",
+    "layer",
+    "shape"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "layer": {
+     "type": "string"
+    },
+    "shape": {
+     "type": "string",
+     "enum": [
+      "point",
+      "sphere",
+      "box",
+      "disc",
+      "mesh_surface",
+      "painted_area",
+      "plate_object",
+      "curve"
+     ]
+    },
+    "position_m": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "direction": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "rate_per_s": {
+     "type": "number",
+     "minimum": 0
+    },
+    "attached_to": {
+     "type": "string",
+     "description": "Tracked plate object or rebuilt mesh the emitter follows."
+    }
+   }
+  },
+  "collider": {
+   "type": "object",
+   "required": [
+    "id",
+    "source"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "source": {
+     "type": "string",
+     "enum": [
+      "rebuilt_ground",
+      "rebuilt_object",
+      "plate_subject_matte",
+      "user_mesh",
+      "scan"
+     ]
+    },
+    "friction": {
+     "type": "number",
+     "minimum": 0
+    },
+    "wetness": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    }
+   }
+  },
+  "field": {
+   "type": "object",
+   "required": [
+    "id",
+    "kind"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "kind": {
+     "type": "string",
+     "enum": [
+      "wind_path",
+      "stick_map",
+      "wet_map",
+      "attract",
+      "repel",
+      "vortex",
+      "mask"
+     ]
+    },
+    "layer": {
+     "type": "string"
+    },
+    "data": {
+     "type": "string",
+     "description": "Path to the painted map, drawn curve or volume."
+    },
+    "strength": {
+     "type": "number"
+    }
+   }
+  },
+  "nodeGraph": {
+   "type": "object",
+   "description": "Optional node graph for advanced users. The simple sliders stay on top and drive exposed node inputs.",
+   "properties": {
+    "nodes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "type"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "type": {
+        "type": "string",
+        "enum": [
+         "source",
+         "emitter",
+         "collider",
+         "force",
+         "solver",
+         "material",
+         "merge",
+         "filter",
+         "mesher",
+         "cache",
+         "render",
+         "output"
+        ]
+       },
+       "layer": {
+        "type": "string"
+       },
+       "params": {
+        "type": "object"
+       },
+       "exposed_as": {
+        "type": "string",
+        "description": "Control name shown as a slider on top."
+       }
+      }
+     }
+    },
+    "edges": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "from",
+       "to"
+      ],
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "from_port": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       },
+       "to_port": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "validation": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "not_run",
+      "passed",
+      "warnings",
+      "failed"
+     ]
+    },
+    "checked_at": {
+     "type": "string"
+    },
+    "scale_units": {
+     "$ref": "#/$defs/check"
+    },
+    "timestep_stability": {
+     "$ref": "#/$defs/check"
+    },
+    "reference_compare": {
+     "allOf": [
+      {
+       "$ref": "#/$defs/check"
+      }
+     ],
+     "description": "Side-by-side against a reference clip or measured behavior such as pour rate or fall time."
+    },
+    "physics_check": {
+     "allOf": [
+      {
+       "$ref": "#/$defs/check"
+      }
+     ],
+     "description": "The physics check from the Sim Studio brief: interpenetration, scale errors, floating objects, light mismatch, sliding contacts and flicker."
+    }
+   }
+  },
+  "check": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "not_run",
+      "passed",
+      "warnings",
+      "failed"
+     ]
+    },
+    "findings": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "frame": {
+        "type": "integer"
+       },
+       "message": {
+        "type": "string"
+       },
+       "suggested_fix": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "measured": {
+     "type": "object",
+     "description": "Measured values such as pour rate in litres per second or fall time in seconds, with the reference values."
+    }
+   }
+  },
+  "provenance": {
+   "type": "object",
+   "required": [
+    "created_by",
+    "created_at"
+   ],
+   "properties": {
+    "created_by": {
+     "type": "string"
+    },
+    "created_at": {
+     "type": "string"
+    },
+    "created_on": {
+     "type": "string",
+     "enum": [
+      "web",
+      "desktop",
+      "ios_pocket"
+     ]
+    },
+    "parent_version": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "based_on": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "type_id": {
+        "type": "string"
+       },
+       "version": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "request_text": {
+     "type": "string",
+     "description": "The 'describe it' text, if the setup started from words."
+    },
+    "reference_clip": {
+     "type": "string",
+     "description": "Reference clip used for motion only."
+    },
+    "history": {
+     "type": "array",
+     "description": "Undoable edits, newest last.",
+     "items": {
+      "type": "object",
+      "properties": {
+       "at": {
+        "type": "string"
+       },
+       "by": {
+        "type": "string"
+       },
+       "change": {
+        "type": "string"
+       },
+       "request_text": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "solvers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "version": {
+        "type": "string"
+       },
+       "license": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "seed": {
+     "type": "integer"
+    }
+   }
+  }
+ }
+}
