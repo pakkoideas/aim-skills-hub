@@ -662,6 +662,63 @@ function encodeMcp(message, framing) {
   return `Content-Length: ${payload.length}\r\n\r\n${json}`;
 }
 
+
+async function loadSimLibrary(forceRefresh) {
+  return loadCachedOrFetch(join(CACHE_DIR, "sim-library.json"), `${HUB}/catalog/sim-library.json`, forceRefresh);
+}
+
+function simScore(entry, terms) {
+  const id = String(entry.id || "").toLowerCase();
+  const name = String(entry.name || "").toLowerCase();
+  const hay = `${id} ${name} ${entry.category || ""} ${entry.family || ""} ${entry.description || ""} ${(entry.presets || []).map((p) => p.name).join(" ")} ${(entry.linked_types || []).join(" ")}`.toLowerCase();
+  let score = 0;
+  for (const term of terms) {
+    if (id === term || name === term) score += 20;
+    else if (id.includes(term) || name.includes(term)) score += 6;
+    else if (hay.includes(term)) score += 2;
+  }
+  return score;
+}
+
+async function getSimPreset(args, forceRefresh) {
+  const lib = await loadSimLibrary(forceRefresh);
+  const entries = lib.entries || [];
+  const query = String(args.query || args.id || args.sim || args.q || "").trim();
+  const presetName = String(args.preset || "").trim().toLowerCase();
+  const solvers = new Map((lib.solvers || []).map((s) => [s.id, s]));
+  const solverInfo = (id) => {
+    const s = solvers.get(id);
+    return s ? { id: s.id, name: s.name, repo: s.repo, license: s.license, hubLicenseTier: s.hub_license_tier } : id ? { id } : null;
+  };
+  if (!query) {
+    return {
+      library: lib.library,
+      version: lib.version,
+      total: entries.length,
+      categories: lib.categories,
+      usage: "Pass query as a sim type id (e.g. boiling-liquid) or search words (e.g. lava, dress in wind). Optional preset picks one named preset.",
+      schema: `${HUB}/catalog/sim-type.schema.json`,
+      readme: `${HUB}/catalog/sim-library-README.md`,
+    };
+  }
+  const q = query.toLowerCase();
+  const exact = entries.find((e) => String(e.id).toLowerCase() === q || String(e.name).toLowerCase() === q);
+  const terms = q.split(/[^a-z0-9]+/).filter(Boolean);
+  const ranked = entries.map((e) => ({ e, score: simScore(e, terms) })).filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
+  const best = exact || (ranked[0] && ranked[0].e);
+  if (!best) return { error: `No sim type matches "${query}"`, categories: lib.categories };
+  const out = { ...best };
+  out.solver_preview_info = solverInfo(best.solver_preview);
+  out.solver_bake_info = solverInfo(best.solver_bake);
+  if (presetName) {
+    const hit = (best.presets || []).find((x) => String(x.name).toLowerCase() === presetName) || (best.presets || []).find((x) => String(x.name).toLowerCase().includes(presetName));
+    if (!hit) return { error: `No preset "${args.preset}" on ${best.id}`, presets: (best.presets || []).map((x) => x.name) };
+    out.selected_preset = hit;
+  }
+  const others = ranked.filter((x) => x.e.id !== best.id).slice(0, 5).map((x) => ({ id: x.e.id, name: x.e.name, category: x.e.category }));
+  return { match: out, other_matches: others, schema: `${HUB}/catalog/sim-type.schema.json` };
+}
+
 const TOOLS = [
   {
     name: "search_skills",
@@ -750,6 +807,17 @@ const TOOLS = [
       required: ["pack"],
     },
   },
+  {
+    name: "get_sim_preset",
+    description: "Previz Sim Studio library: look up one sim type by id or search words (e.g. lava, honey, dress in wind) and optionally a preset name. Returns its solvers, controls and presets without loading the whole library. No query lists the 14 categories.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: "Sim type id or search words" },
+        preset: { type: "string", description: "Optional preset name on that sim type" },
+      },
+    },
+  },
 ];
 
 async function callTool(name, args, forceRefresh) {
@@ -785,6 +853,7 @@ async function callTool(name, args, forceRefresh) {
     return checkCompatibility(catalog, brain, args);
   }
   if (name === "install_pack") return installPackPayload(packsDoc, args.pack || args.id);
+  if (name === "get_sim_preset") return getSimPreset(args, forceRefresh);
   throw new Error(`Unknown tool: ${name}`);
 }
 
