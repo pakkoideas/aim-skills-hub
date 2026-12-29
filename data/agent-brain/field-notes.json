@@ -4,7 +4,11 @@
     {
       "id": "mpl-file-reciprocity",
       "title": "MPL-2.0 file-level reciprocity",
-      "skills": ["mediabunny", "diffusionstudio-editor", "diffusionstudio-core"],
+      "skills": [
+        "mediabunny",
+        "diffusionstudio-editor",
+        "diffusionstudio-core"
+      ],
       "severity": "warn",
       "summary": "Mozilla Public License 2.0 is commercial-safe to use, but modifications to MPL-covered files must stay MPL and be shareable. Do not vendor MPL sources into AIM closed packs. Keep those files fetch-from-source and isolate changes.",
       "action": "Prefer install.sh add <owner/repo> rather than copying files into a proprietary tree."
@@ -12,7 +16,9 @@
     {
       "id": "onlook-apache-carveout",
       "title": "Onlook Apache-2.0 covers source only",
-      "skills": ["onlook"],
+      "skills": [
+        "onlook"
+      ],
       "severity": "warn",
       "summary": "onlook-dev/onlook Apache-2.0 applies to source code. Bundled icons, brand marks, and sounds are excluded. Set STUDIO_TELEMETRY=0 before any studio or NDA run.",
       "action": "Replace bundled marks; export STUDIO_TELEMETRY=0."
@@ -20,7 +26,9 @@
     {
       "id": "gpucanvas-chrome-157",
       "title": "gpucanvas WebGPU gate",
-      "skills": ["gpucanvas"],
+      "skills": [
+        "gpucanvas"
+      ],
       "severity": "info",
       "summary": "WebGPU path requires Chrome 157+. Other browsers use the DOM fallback, which will not match GPU shader looks.",
       "action": "Detect navigator.gpu; document the DOM fallback in client reviews."
@@ -28,7 +36,13 @@
     {
       "id": "opencities-odbl",
       "title": "OpenCities / WorldKit ODbL city data",
-      "skills": ["opencities", "worldkit-harness", "worldkit-places", "worldkit-assets", "true-scale-earth"],
+      "skills": [
+        "opencities",
+        "worldkit-harness",
+        "worldkit-places",
+        "worldkit-assets",
+        "true-scale-earth"
+      ],
       "severity": "warn",
       "summary": "Code may be MIT; OSM-derived city data is ODbL. Credit OpenStreetMap and the project, share data improvements under ODbL, keep viewer credit lines. Do not reuse OpenCities builder portraits. WorldKit assets need CC BY 4.0 credit to Philipp Comans.",
       "action": "Keep 1 unit = 1 metre. Cut out hero landmarks as named meshes (@div8k playbook). Do not vendor ODbL databases."
@@ -36,7 +50,11 @@
     {
       "id": "previzsetlink-unreal",
       "title": "PrevizSetLink Unreal test checklist",
-      "skills": ["cesium-unreal", "gaussiansplattingforunrealengine", "unreal-engine-skills-for-claude"],
+      "skills": [
+        "cesium-unreal",
+        "gaussiansplattingforunrealengine",
+        "unreal-engine-skills-for-claude"
+      ],
       "severity": "info",
       "summary": "Before a live Unreal previz: confirm world origin, Cesium georeference, Nanite/Lumen on the target GPU, PCG graph compiles, and the set-link camera matches the editorial timeline (OpenTimelineIO).",
       "action": "Run a 30-second flythrough, dump a still, check exposure against OCIO ACES."
@@ -44,7 +62,11 @@
     {
       "id": "div8k-metre-rule",
       "title": "@div8k 1 unit = 1m + hero-landmark cutout",
-      "skills": ["opencities", "three.js", "worldkit-harness"],
+      "skills": [
+        "opencities",
+        "three.js",
+        "worldkit-harness"
+      ],
       "severity": "info",
       "summary": "Real-city scenes must use metres. Hero landmarks (bridges, towers, stadia) get a named cutout mesh so agents can relight and swap LODs without touching the OSM shell.",
       "action": "loadCity(..., { meters: true }); name hero meshes; keep OSM shell read-only."
@@ -52,7 +74,12 @@
     {
       "id": "sharedarraybuffer-coop-coep",
       "title": "COOP/COEP for SharedArrayBuffer",
-      "skills": ["mediabunny", "typegpu", "vgpu", "intertidal"],
+      "skills": [
+        "mediabunny",
+        "typegpu",
+        "vgpu",
+        "intertidal"
+      ],
       "severity": "warn",
       "summary": "WebGPU / WASM threads need Cross-Origin-Opener-Policy: same-origin and Cross-Origin-Embedder-Policy: require-corp (or credentialless) or SharedArrayBuffer is undefined.",
       "action": "Set COOP/COEP on the preview origin before enabling threaded decoders or particle solvers."
@@ -60,10 +87,39 @@
     {
       "id": "openusd-tomorrow-license",
       "title": "Pixar OpenUSD is not hub-commercial-safe",
-      "skills": ["openusd"],
+      "skills": [
+        "openusd"
+      ],
       "severity": "stop",
       "summary": "PixarAnimationStudios/OpenUSD is recorded under the Tomorrow Open Source Technology License 1.0 and is fetch-from-source / study-only on this hub. Use Academy MaterialX, OpenVDB, and mxpv/openusd bindings where a permissive path exists.",
       "action": "Do not vendor OpenUSD. Fetch from source after legal review."
+    },
+    {
+      "id": "ue-realism-processes-eula",
+      "title": "Unreal realism processes are engine features or Fab assets",
+      "skills": [
+        "cesium-unreal",
+        "landscapegen",
+        "unreal-ifft-ocean-simulation",
+        "opengrass-2",
+        "openclouds"
+      ],
+      "severity": "info",
+      "summary": "For photoreal Unreal worlds, the core realism stack is built into the engine under the Unreal Engine EULA: Water System, PCG, Lumen, Nanite, TSR, Landscape Splines, World Partition, Sky Atmosphere, Volumetric Cloud, PSO caches, Unreal Insights, Pixel Streaming and Movie Render Queue. Quixel Megascans and other Fab packs are Fab EULA, links only. NVIDIA DLSS is a custom license. Use the recipe ue5-photoreal-fitness-route for the wiring order.",
+      "action": "Follow the Epic doc links in recipes.json (ue5-photoreal-fitness-route). Do not vendor Fab or EULA content into the hub.",
+      "sources": [
+        "https://dev.epicgames.com/documentation/en-us/unreal-engine/water-system-in-unreal-engine",
+        "https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-framework-in-unreal-engine",
+        "https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine",
+        "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine",
+        "https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-super-resolution-in-unreal-engine",
+        "https://dev.epicgames.com/documentation/en-us/unreal-engine/landscape-splines-in-unreal-engine",
+        "https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine",
+        "https://dev.epicgames.com/documentation/en-us/unreal-engine/pixel-streaming-in-unreal-engine",
+        "https://dev.epicgames.com/documentation/en-us/unreal-engine/rendering-high-quality-frames-with-movie-render-queue-in-unreal-engine",
+        "https://cesium.com/platform/cesium-for-unreal/",
+        "https://www.fab.com/sellers/Quixel"
+      ]
     }
   ]
 }
