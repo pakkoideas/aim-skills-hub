@@ -749,9 +749,9 @@ function catalogHtml() {
               <p class="takeaway">${pack.entryCount} entries · ${pack.vendoredSkillCount} vendored skills · ${pack.addonCount} fetch-from-source add-ons</p>
               <pre>${escapeHtml(pack.install.claude)}</pre>
               <div class="card-links">
-                <a href="${escapeHtml(pack.page)}">Pack page</a>
-                <a href="${escapeHtml(pack.zip)}">Download zip</a>
-                <a href="${escapeHtml(pack.manifest)}">Manifest</a>
+                <a href="${escapeHtml(resolveAsset(pack.page || "/packs/" + pack.id + ".html"))}">Pack page</a>
+                <a href="${escapeHtml(resolveAsset(pack.zip || "/packs/" + pack.id + ".zip"))}">Download zip</a>
+                <a href="${escapeHtml(resolveAsset(pack.manifest || "/packs/" + pack.id + ".json"))}">Manifest</a>
               </div>
             </article>`,
               )

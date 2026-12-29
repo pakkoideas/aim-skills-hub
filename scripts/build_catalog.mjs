@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync, gzipSync } from "node:zlib";
+import { buildPackBundles } from "./build_pack_bundles.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = join(ROOT, "public");
@@ -457,6 +458,10 @@ export function writeCatalog(payload) {
   payload.counts = payload.counts || {};
   payload.counts.byRegistry = byRegistry;
   payload.counts.target = CATALOG_TARGET;
+  // One-step pack bundles: /packs/<pack>.zip, /packs/<pack>.html and /packs/index.html
+  if (!existsSync(join(PUBLIC, "skills.json"))) writeFileSync(join(PUBLIC, "skills.json"), JSON.stringify(payload));
+  const packReport = buildPackBundles();
+  process.stdout.write("pack bundles: " + packReport.length + "\n");
   return manifest;
 }
 
