@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-28",
-  "count": 16,
+  "count": 17,
   "recipes": [
     {
       "id": "unreal-realistic-worlds",
@@ -136,7 +136,7 @@
       ],
       "gotchas": [
         "Godot MIT is hub-commercial-safe; Unreal EULA is not this recipe.",
-        "Bone-2D Spine export is a format bridge \u2014 Spine Editor itself is proprietary."
+        "Bone-2D Spine export is a format bridge — Spine Editor itself is proprietary."
       ],
       "stack": [
         {
@@ -237,7 +237,7 @@
         "Export USD/glTF for Unreal or Godot."
       ],
       "gotchas": [
-        "Blender is GPL \u2014 fine to run, do not vendor.",
+        "Blender is GPL — fine to run, do not vendor.",
         "Pixar OpenUSD is not commercial-safe on this hub."
       ],
       "stack": [
@@ -287,7 +287,7 @@
         },
         {
           "id": "intertidal",
-          "name": "Intertidal \u2014 Real-Time WebGPU Water & White-Water Fluid Simulation",
+          "name": "Intertidal — Real-Time WebGPU Water & White-Water Fluid Simulation",
           "role": "Water / cloth-adjacent foam ref",
           "repo": "jeantimex/Intertidal",
           "repoUrl": "https://github.com/jeantimex/Intertidal",
@@ -299,7 +299,7 @@
         {
           "id": "blender",
           "name": "Blender",
-          "role": "Blender app (GPL \u2014 fetch-from-source)",
+          "role": "Blender app (GPL — fetch-from-source)",
           "repo": "blender/blender",
           "repoUrl": "https://github.com/blender/blender",
           "license": "GPL",
@@ -347,7 +347,7 @@
         {
           "id": "worldkit-harness",
           "name": "worldkit-harness",
-          "role": "Agent OSM \u2192 3D Tiles harness",
+          "role": "Agent OSM → 3D Tiles harness",
           "repo": "pcomans/worldkit-harness",
           "repoUrl": "https://github.com/pcomans/worldkit-harness",
           "license": "MIT (code; from-scratch assets CC BY 4.0)",
@@ -470,7 +470,7 @@
         },
         {
           "id": "intertidal",
-          "name": "Intertidal \u2014 Real-Time WebGPU Water & White-Water Fluid Simulation",
+          "name": "Intertidal — Real-Time WebGPU Water & White-Water Fluid Simulation",
           "role": "Browser WebGPU water",
           "repo": "jeantimex/Intertidal",
           "repoUrl": "https://github.com/jeantimex/Intertidal",
@@ -579,7 +579,7 @@
         "Composite splats in spark; shade with TypeGPU."
       ],
       "gotchas": [
-        "mediabunny is MPL-2.0 file copyleft \u2014 do not vendor.",
+        "mediabunny is MPL-2.0 file copyleft — do not vendor.",
         "COOP/COEP for threaded decode."
       ],
       "stack": [
@@ -1159,7 +1159,7 @@
       "stack": [
         {
           "id": "intertidal",
-          "name": "Intertidal \u2014 Real-Time WebGPU Water & White-Water Fluid Simulation",
+          "name": "Intertidal — Real-Time WebGPU Water & White-Water Fluid Simulation",
           "role": "WebGPU ocean / foam",
           "repo": "jeantimex/Intertidal",
           "repoUrl": "https://github.com/jeantimex/Intertidal",
@@ -1299,7 +1299,7 @@
         "Yjs room per document."
       ],
       "gotchas": [
-        "puckeditor/puck was measuredco/puck \u2014 install @puckeditor/core."
+        "puckeditor/puck was measuredco/puck — install @puckeditor/core."
       ],
       "stack": [
         {
@@ -1437,6 +1437,226 @@
         }
       ],
       "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- game-dev-engines claude"
+    },
+    {
+      "id": "ue5-photoreal-fitness-route",
+      "domain": "unreal-worldbuilding",
+      "title": "Real-time photoreal fitness route in UE5",
+      "goal": "Build a realistic route-based workout world in Unreal Engine 5 that holds a locked 60fps while the camera rides the route: real terrain, water, foliage, sky and a cinematic route camera.",
+      "runtimes": [
+        "unreal",
+        "cpp",
+        "python-cuda"
+      ],
+      "commercialSafeOnly": true,
+      "loadout": "unreal-realistic-worlds",
+      "stack": [
+        {
+          "id": "cesium-unreal",
+          "name": "cesium-unreal",
+          "role": "Real-world terrain, imagery and 3D Tiles georeferenced to the route",
+          "repo": "CesiumGS/cesium-unreal",
+          "repoUrl": "https://github.com/CesiumGS/cesium-unreal",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "Unreal: clone into your project Plugins/ folder and regenerate project files (per README): git clone https://github.com/CesiumGS/cesium-unreal.git Plugins/cesium-unreal"
+        },
+        {
+          "id": "landscapegen",
+          "name": "LandscapeGen",
+          "role": "GIS/GeoTIFF landscape generation in the editor",
+          "repo": "TensorWorks/LandscapeGen",
+          "repoUrl": "https://github.com/TensorWorks/LandscapeGen",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "Download the precompiled UnrealGDAL release and place UnrealGDAL in <YourProject>/Plugins/, then place the LandscapeGen folder in <YourProject>/Plugins/ and enable both plugins (per README). Source: git clone https://github.com/TensorWorks/LandscapeGen.git"
+        },
+        {
+          "id": "ue4hmapsgenerator",
+          "name": "UE4HmapsGenerator",
+          "role": "DEM/SRTM to tiled Unreal heightmaps at real proportions",
+          "repo": "Rodrigo-NH/UE4HmapsGenerator",
+          "repoUrl": "https://github.com/Rodrigo-NH/UE4HmapsGenerator",
+          "license": "BSD-3-Clause",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/Rodrigo-NH/UE4HmapsGenerator.git ; install GDAL ; run srtm2heightmap.py on the DEM to write UE heightmap tiles, then materialsgen.py / applymaterials.py (per README)"
+        },
+        {
+          "id": "spline-objects-tool-ue4",
+          "name": "spline-objects-tool-ue4",
+          "role": "Route props, rails and decals spawned along the ride spline",
+          "repo": "louis1351/spline-objects-tool-ue4",
+          "repoUrl": "https://github.com/louis1351/spline-objects-tool-ue4",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "Create a Plugins folder in the project and paste the SplineObjects folder from ToExport/Plugins/ (per README). Source: git clone https://github.com/louis1351/spline-objects-tool-ue4.git"
+        },
+        {
+          "id": "roadforge-osm-ue5-procedural-city",
+          "name": "roadforge-osm-ue5-procedural-city",
+          "role": "OSM roads to splines and road meshes",
+          "repo": "YuuhenR/roadforge-osm-ue5-procedural-city",
+          "repoUrl": "https://github.com/YuuhenR/roadforge-osm-ue5-procedural-city",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/YuuhenR/roadforge-osm-ue5-procedural-city.git ; open ForPCG1.uproject with Unreal Engine 5.7 and allow the module rebuild ; plugin lives in Plugins/RoadForge (per README)"
+        },
+        {
+          "id": "opengrass-2",
+          "name": "OpenGrass",
+          "role": "Grass with distant impostors for 60fps",
+          "repo": "OpenLevelKit/OpenGrass",
+          "repoUrl": "https://github.com/OpenLevelKit/OpenGrass",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/OpenLevelKit/OpenGrass.git ; copy Plugins/OpenGrass into your C++ project's Plugins folder, enable OpenGrass and rebuild the editor target (per README)"
+        },
+        {
+          "id": "openclouds",
+          "name": "OpenClouds",
+          "role": "Volumetric clouds, fog, day/night and local rain",
+          "repo": "OpenLevelKit/OpenClouds",
+          "repoUrl": "https://github.com/OpenLevelKit/OpenClouds",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/OpenLevelKit/OpenClouds.git ; copy Plugins/OpenClouds into the project's Plugins directory, enable OpenClouds and build the editor target ; place one Open Cloud Sky actor (per README)"
+        },
+        {
+          "id": "simpledaynightplugin",
+          "name": "SimpleDayNightPlugin",
+          "role": "Seasonal sun by latitude for time-of-day rides",
+          "repo": "DKesserich/SimpleDayNightPlugin",
+          "repoUrl": "https://github.com/DKesserich/SimpleDayNightPlugin",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "Copy the Simple_DayNight folder into the project's Plugins folder, regenerate project files and build (per README). Source: git clone https://github.com/DKesserich/SimpleDayNightPlugin.git"
+        },
+        {
+          "id": "unreal-ifft-ocean-simulation",
+          "name": "Unreal-iFFT-Ocean-Simulation",
+          "role": "Real-time inverse FFT ocean",
+          "repo": "BjoernTroldahl/Unreal-iFFT-Ocean-Simulation",
+          "repoUrl": "https://github.com/BjoernTroldahl/Unreal-iFFT-Ocean-Simulation",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "git clone https://github.com/BjoernTroldahl/Unreal-iFFT-Ocean-Simulation.git ; add the C++ ocean scripts to a UE 5.3 C++ project and compile (per README)"
+        },
+        {
+          "id": "buoyancysystem",
+          "name": "BuoyancySystem",
+          "role": "Buoyancy for boats and floating props",
+          "repo": "Jay2645/BuoyancySystem",
+          "repoUrl": "https://github.com/Jay2645/BuoyancySystem",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "Make a Plugins folder at the project root, clone this repo into a subfolder of Plugins, rebuild when asked, then enable it in the Plugins menu (per README): git clone https://github.com/Jay2645/BuoyancySystem.git <YourProject>/Plugins/BuoyancySystem"
+        },
+        {
+          "id": "rosc",
+          "name": "Rosc",
+          "role": "Real camera bodies, lenses and dolly/crane rigs for the route camera",
+          "repo": "Fiavaion/Rosc",
+          "repoUrl": "https://github.com/Fiavaion/Rosc",
+          "license": "Apache-2.0",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "Download Rosc-<version>-UE5.8-Win64.zip from https://github.com/Fiavaion/Rosc/releases and unzip into <YourProject>/Plugins/Rosc/ (per README)"
+        },
+        {
+          "id": "unrealperformanceanalyzer",
+          "name": "UnrealPerformanceAnalyzer",
+          "role": "Level scan for triangles, draw calls, shader cost, Nanite/VT",
+          "repo": "Tarun-15/UnrealPerformanceAnalyzer",
+          "repoUrl": "https://github.com/Tarun-15/UnrealPerformanceAnalyzer",
+          "license": "MIT",
+          "licenseClass": "commercial-safe",
+          "commercialSafe": true,
+          "install": "Grab the latest release or clone the repo and drop the folder into YourProject/Plugins/UE-Performance-Inspector/ ; enable it under Edit > Plugins (per README). Source: git clone https://github.com/Tarun-15/UnrealPerformanceAnalyzer.git"
+        }
+      ],
+      "wiringOrder": [
+        "Georeference the level, then bring the real route in with Cesium for Unreal or a DEM heightmap (LandscapeGen or UE4HmapsGenerator).",
+        "Lay the workout route as a landscape or road spline (Landscape Splines, SplineObjects, RoadForge) and drive the camera along it with a Cine Camera (Rosc for real lenses and rigs).",
+        "Add water where the route crosses coast or river: Water plugin, or the iFFT ocean plus BuoyancySystem for floating props.",
+        "Scatter grass and trees with PCG / OpenGrass, and set sky, clouds and time of day with Sky Atmosphere, Volumetric Cloud and SimpleDayNightPlugin or OpenClouds.",
+        "Hold 60fps: Nanite on heavy meshes, TSR (or DLSS/FSR on supported GPUs), PSO caches to avoid hitches, then profile with Unreal Insights and UnrealPerformanceAnalyzer.",
+        "For review frames or trailers, render the same route through Movie Render Queue."
+      ],
+      "gotchas": [
+        "Epic engine features (Water, PCG, Lumen, Nanite, TSR, MRQ, Pixel Streaming) ship with Unreal under the Unreal Engine EULA; they are processes, not hub-bundled repos.",
+        "NVIDIA DLSS (NVIDIA/DLSS) is under a custom NVIDIA license: fetch from source and read the license before shipping.",
+        "Fab and Quixel Megascans assets are under the Fab EULA: link and download them in the editor, do not vendor them into the hub.",
+        "OSM-derived road and city data is ODbL: keep the OpenStreetMap attribution.",
+        "InfinityOcean is MPL-2.0: commercial-safe to use, but changes to MPL files stay MPL.",
+        "Lock the frame rate with t.MaxFPS 60 and check GPU time in Unreal Insights before adding weather or ocean cost."
+      ],
+      "processes": [
+        {
+          "name": "Water System",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/water-system-in-unreal-engine",
+          "license": "Unreal Engine EULA (built-in)"
+        },
+        {
+          "name": "Procedural Content Generation Framework",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/procedural-content-generation-framework-in-unreal-engine",
+          "license": "Unreal Engine EULA (built-in)"
+        },
+        {
+          "name": "Lumen Global Illumination and Reflections",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine",
+          "license": "Unreal Engine EULA (built-in)"
+        },
+        {
+          "name": "Nanite Virtualized Geometry",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine",
+          "license": "Unreal Engine EULA (built-in)"
+        },
+        {
+          "name": "Temporal Super Resolution",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-super-resolution-in-unreal-engine",
+          "license": "Unreal Engine EULA (built-in)"
+        },
+        {
+          "name": "Landscape Splines",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/landscape-splines-in-unreal-engine",
+          "license": "Unreal Engine EULA (built-in)"
+        },
+        {
+          "name": "World Partition",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine",
+          "license": "Unreal Engine EULA (built-in)"
+        },
+        {
+          "name": "Pixel Streaming",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/pixel-streaming-in-unreal-engine",
+          "license": "Unreal Engine EULA (built-in)"
+        },
+        {
+          "name": "Movie Render Queue high quality frames",
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/rendering-high-quality-frames-with-movie-render-queue-in-unreal-engine",
+          "license": "Unreal Engine EULA (built-in)"
+        },
+        {
+          "name": "Cesium for Unreal",
+          "url": "https://cesium.com/platform/cesium-for-unreal/",
+          "license": "Apache-2.0 (CesiumGS/cesium-unreal, already in hub)"
+        },
+        {
+          "name": "Quixel Megascans on Fab",
+          "url": "https://www.fab.com/sellers/Quixel",
+          "license": "Fab EULA (link only)"
+        }
+      ]
     }
   ]
 }
