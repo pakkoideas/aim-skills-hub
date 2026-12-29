@@ -61,7 +61,7 @@ The hub is blocked from search engines. Don't post the link anywhere public.
 2. Start with the right starter pack and install it in one step:
    - Previz: `curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- previz claude`
    - Writing and decks: `curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- writing-decks claude`
-   - Loadouts (Agent Brain): `unreal-realistic-worlds`, `game-dev-engines`, `3d-modeling-rigging`, `real-3d-cities`, `previz-browser-vfx`, `previz-desktop-gpu`, `previz-ios-pocket` — same installer, hub-authored SKILL.md cards, no extra vendored third-party trees.
+   - Loadouts (Agent Brain): `unreal-realistic-worlds`, `game-dev-engines`, `3d-modeling-rigging`, `real-3d-cities`, `previz-browser-vfx`, `previz-desktop-gpu`, `previz-ios-pocket`, `previz-open-models` — same installer, hub-authored SKILL.md cards, no extra vendored third-party trees.
    - Use `codex`, `claude`, or `gemini` as the last argument.
    - `curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- previz all` installs the pack and offers the pack add-ons. Add `--yes` to skip prompts.
    - Pack pages and zips live under `/packs/`. `list_packs` returns live counts and the same one-liners.

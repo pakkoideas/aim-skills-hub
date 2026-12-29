@@ -800,7 +800,7 @@ async function handleRpc(message, forceRefresh) {
         capabilities: { tools: {} },
         serverInfo: { name: "aim-skills-hub", version: VERSION },
         instructions:
-          "AIM Skills Hub Agent Brain v2. Do not dump skills.json. Prefer find_stack for a multi-tool recipe, get_playbook for a cornerstone engine, check_compatibility before install, then search_skills. Restricted licenses use install.sh add <owner/repo>. Loadouts: unreal-realistic-worlds, game-dev-engines, 3d-modeling-rigging, real-3d-cities, previz-browser-vfx, previz-desktop-gpu, previz-ios-pocket.",
+          "AIM Skills Hub Agent Brain v2. Do not dump skills.json. Prefer find_stack for a multi-tool recipe, get_playbook for a cornerstone engine, check_compatibility before install, then search_skills. Restricted licenses use install.sh add <owner/repo>. Loadouts: unreal-realistic-worlds, game-dev-engines, 3d-modeling-rigging, real-3d-cities, previz-browser-vfx, previz-desktop-gpu, previz-ios-pocket, previz-open-models.",
       },
     };
   }
