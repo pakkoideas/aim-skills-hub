@@ -10,7 +10,7 @@ const PUBLIC = join(ROOT, "public");
 const CATALOG = join(PUBLIC, "catalog");
 const CATALOG_TARGET = 777777;
 const SHARD_SIZE = 500;
-const REGISTRIES = ["github", "huggingface", "pypi", "npm", "cargo", "comfyui", "blender", "mcp"];
+const REGISTRIES = ["github", "huggingface", "pypi", "npm", "cargo", "comfyui", "blender", "mcp", "asset"];
 const RUNTIMES = [
   "browser-webgpu",
   "browser-wasm",
@@ -35,6 +35,7 @@ const PREFIX = {
   comfyui: "comfyui:",
   blender: "blender:",
   mcp: "mcp:",
+  asset: "asset:",
 };
 
 function inferRegistry(skill) {
@@ -50,6 +51,7 @@ function githubRepo(skill) {
 
 function installSpec(skill) {
   const registry = inferRegistry(skill);
+  if (registry === "asset") return "asset:" + (skill.registryId || skill.id);
   const slug = githubRepo(skill) || String(skill.id || "");
   return `${PREFIX[registry] || ""}${slug}`;
 }
@@ -166,9 +168,9 @@ function compactRecord(skill, shardId, shardIndex) {
     kind: skill.kind,
     addedDate: skill.addedDate,
     installSpec: installSpec(skill),
-    installCodex: firstInstallLine(skill, "codex"),
-    installClaude: firstInstallLine(skill, "claudeCode"),
-    installGemini: firstInstallLine(skill, "gemini"),
+    installCodex: inferRegistry(skill) === "asset" ? String(skill.install?.codex || "") : firstInstallLine(skill, "codex"),
+    installClaude: inferRegistry(skill) === "asset" ? String(skill.install?.claudeCode || "") : firstInstallLine(skill, "claudeCode"),
+    installGemini: inferRegistry(skill) === "asset" ? String(skill.install?.gemini || "") : firstInstallLine(skill, "gemini"),
     installVerified: Boolean(skill.installVerified),
     runtimes,
     licenseTier,
@@ -399,6 +401,8 @@ export function writeCatalog(payload) {
       simLibrary: "/catalog/sim-library.json",
       simTypeSchema: "/catalog/sim-type.schema.json",
       simLibraryReadme: "/catalog/sim-library-README.md",
+      filmLooks: "/catalog/film-looks.json",
+      filmLooksReadme: "/catalog/film-looks-README.md",
     },
     editingStyles: payload.editingStyles || [],
     competitorIntel: payload.competitorIntel || [],
@@ -429,6 +433,8 @@ export function writeCatalog(payload) {
     "Router installer: /router.sh",
     "",
     "Sim Studio library: /catalog/sim-library.json holds 353 sim types with presets and controls (guide: /catalog/sim-library-README.md). Custom sim types follow /catalog/sim-type.schema.json. MCP tool: get_sim_preset({ query, preset? }). Not counted as skills.",
+    "",
+    "Film look library: /catalog/film-looks.json holds 166 looks with prompt words, palettes and grade recipes (guide: /catalog/film-looks-README.md). MCP tool: get_film_look({ query }). Not counted as skills.",
     "",
     "Do not dump /skills.json into context. Prefer Agent Brain v2:",
     "- /catalog/recipes.json",

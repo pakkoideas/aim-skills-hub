@@ -47,6 +47,7 @@ Restricted licenses: use `curl -fsSL https://pakkoideas.github.io/aim-skills-hub
 - Shaders / LUTs / workflows: https://pakkoideas.github.io/aim-skills-hub/catalog/shaders-luts-workflows.json
 - Runtime index: https://pakkoideas.github.io/aim-skills-hub/catalog/index/by-runtime.json
 - Sim Studio library: https://pakkoideas.github.io/aim-skills-hub/catalog/sim-library.json holds 353 sim types with presets and controls (guide: https://pakkoideas.github.io/aim-skills-hub/catalog/sim-library-README.md). Custom sim types follow https://pakkoideas.github.io/aim-skills-hub/catalog/sim-type.schema.json. Router tool: get_sim_preset({ query, preset? }). These files are not counted as skills.
+- Film look library: https://pakkoideas.github.io/aim-skills-hub/catalog/film-looks.json holds 166 looks with prompt words, palettes and grade recipes (guide: https://pakkoideas.github.io/aim-skills-hub/catalog/film-looks-README.md). Router tool: get_film_look({ query }). These files are not counted as skills.
 - Shards: https://pakkoideas.github.io/aim-skills-hub/catalog/shards/shard-000.json
 - Full list (JSON, do not load wholesale): https://pakkoideas.github.io/aim-skills-hub/skills.json
 - Short text index: https://pakkoideas.github.io/aim-skills-hub/llms.txt

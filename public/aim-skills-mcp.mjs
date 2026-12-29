@@ -44,6 +44,7 @@ const REGISTRY_PREFIX = {
   comfyui: "comfyui:",
   blender: "blender:",
   mcp: "mcp:",
+  asset: "asset:",
 };
 const MAX_AGE_MS = 60 * 60 * 1000;
 const DEFAULT_LIMIT = 8;
@@ -94,7 +95,7 @@ function tokenize(value) {
 
 function githubRepo(skill) {
   if (skill?.installSpec) {
-    return String(skill.installSpec).replace(/^(hf|huggingface|pypi|npm|cargo|comfyui|blender|mcp|github):/i, "");
+    return String(skill.installSpec).replace(/^(hf|huggingface|pypi|npm|cargo|comfyui|blender|mcp|github|asset):/i, "");
   }
   const url = String(skill?.repoUrl || "");
   const match =
@@ -139,6 +140,14 @@ function groupOf(skill) {
 }
 
 function installCommand(skill, agent = "claude") {
+  if (skill.registry === "asset") {
+    const recipe = skill.install || {};
+    const direct = agent === "codex" ? (recipe.codex || skill.installCodex)
+      : agent === "gemini" ? (recipe.gemini || skill.installGemini)
+      : (recipe.claudeCode || recipe.claude || skill.installClaude);
+    const fallback = direct || recipe.codex || skill.installCodex || skill.installClaude;
+    if (fallback) return String(fallback);
+  }
   const spec = installSpecOf(skill);
   const restricted = !skill.commercialSafe || skill.studyOnly;
   if (restricted && spec) {
@@ -171,7 +180,9 @@ function compactSkill(skill, packIds, score = null) {
     summary: skill.summary || skill.bestFor || "",
     install: installCommand(skill, "claude"),
   };
-  if (restricted && repo) {
+  if (restricted && skill.registry === "asset") {
+    hit.install_note = "Download directly from source. " + (skill.usageNote || skill.licenseNote || "Check the source license before use.");
+  } else if (restricted && repo) {
     hit.install_note = `Restricted license — fetch from source: install.sh add ${repo}`;
   }
   if (score != null) hit.score = Number(score.toFixed(4));
@@ -719,6 +730,48 @@ async function getSimPreset(args, forceRefresh) {
   return { match: out, other_matches: others, schema: `${HUB}/catalog/sim-type.schema.json` };
 }
 
+async function getFilmLook(args, forceRefresh) {
+  const lib = await loadCachedOrFetch(join(CACHE_DIR, "film-looks.json"), HUB + "/catalog/film-looks.json", forceRefresh);
+  const entries = lib.entries || [];
+  const query = String(args.query || args.id || args.look || args.q || "").trim();
+  const readme = HUB + "/catalog/film-looks-README.md";
+  if (!query) {
+    return {
+      library: lib.library,
+      version: lib.version,
+      total: entries.length,
+      categories: lib.categories,
+      usage: "Pass query as a film look id (e.g. v3-50d) or search words (e.g. Portra, bleach bypass, Super 8).",
+      readme,
+    };
+  }
+  const q = query.toLowerCase();
+  const exact = entries.find((e) => String(e.id).toLowerCase() === q || String(e.name).toLowerCase() === q);
+  const stop = new Set(["on", "the", "a", "an", "of", "in", "and"]);
+  const terms = q.split(/[^a-z0-9]+/).filter((t) => t && !stop.has(t));
+  const ranked = entries.map((e) => {
+    const id = String(e.id || "").toLowerCase();
+    const name = String(e.name || "").toLowerCase();
+    const idName = (id + " " + name).replace(/[^a-z0-9]+/g, " ");
+    const hay = [id, name, e.category, e.family, e.format, e.era, e.description, ...(e.best_uses || [])].join(" ").toLowerCase();
+    let score = 0;
+    for (const term of terms) {
+      if (idName.split(" ").includes(term)) score += 8;
+      else if (idName.includes(term)) score += 5;
+      else if (hay.includes(term)) score += 2;
+    }
+    return { e, score };
+  }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
+  const best = exact || (ranked[0] && ranked[0].e);
+  if (!best) return { error: 'No film look matches "' + query + '"', categories: lib.categories };
+  return {
+    match: best,
+    other_matches: ranked.filter((x) => x.e.id !== best.id).slice(0, 5).map((x) => ({ id: x.e.id, name: x.e.name, category: x.e.category })),
+    palette_basis: lib.palette_basis,
+    readme,
+  };
+}
+
 const TOOLS = [
   {
     name: "search_skills",
@@ -818,9 +871,21 @@ const TOOLS = [
       },
     },
   },
+  {
+    name: "get_film_look",
+    description: "Previz film look library: look up one film stock or process look by id or search words (e.g. Portra, bleach bypass, Super 8). Returns its image and video prompts, palette and grade without loading the whole library. No query lists the categories.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: "Film look id or search words" },
+        id: { type: "string", description: "Optional film look id, e.g. v3-50d" },
+      },
+    },
+  },
 ];
 
 async function callTool(name, args, forceRefresh) {
+  if (name === "get_film_look") return getFilmLook(args, forceRefresh);
   const { catalog, packsDoc } = await loadCatalog(forceRefresh);
   if (name === "search_skills") {
     return searchSkills(catalog, packsDoc, {

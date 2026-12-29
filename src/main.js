@@ -30,7 +30,7 @@ const RUNTIMES = [
   "audio-dsp",
 ];
 
-const REGISTRIES = ["github", "huggingface", "pypi", "npm", "cargo", "comfyui", "blender", "mcp"];
+const REGISTRIES = ["github", "huggingface", "pypi", "npm", "cargo", "comfyui", "blender", "mcp", "asset"];
 const REGISTRY_PREFIX = {
   github: "",
   huggingface: "hf:",
@@ -40,6 +40,7 @@ const REGISTRY_PREFIX = {
   comfyui: "comfyui:",
   blender: "blender:",
   mcp: "mcp:",
+  asset: "asset:",
 };
 
 const HUB = "https://pakkoideas.github.io/aim-skills-hub";
@@ -144,7 +145,7 @@ function skillHaystack(skill) {
 
 function githubRepo(skill) {
   if (skill?.installSpec) {
-    return String(skill.installSpec).replace(/^(hf|huggingface|pypi|npm|cargo|comfyui|blender|mcp|github):/i, "");
+    return String(skill.installSpec).replace(/^(hf|huggingface|pypi|npm|cargo|comfyui|blender|mcp|github|asset):/i, "");
   }
   const url = String(skill?.repoUrl || "");
   const match =
@@ -176,6 +177,14 @@ function inferPack(skill) {
 }
 
 function installCommand(skill, agent = "claude") {
+  if (skill.registry === "asset") {
+    const recipe = skill.install || {};
+    const direct = agent === "codex" ? (recipe.codex || skill.installCodex)
+      : agent === "gemini" ? (recipe.gemini || skill.installGemini)
+      : (recipe.claudeCode || recipe.claude || skill.installClaude);
+    const fallback = direct || recipe.codex || skill.installCodex || skill.installClaude;
+    if (fallback) return String(fallback);
+  }
   const spec = installSpecOf(skill);
   const restricted = !skill.commercialSafe || skill.studyOnly;
   if (restricted && spec) return `curl -fsSL ${HUB}/install.sh | sh -s -- add ${spec} ${agent}`;
