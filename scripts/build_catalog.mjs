@@ -430,6 +430,7 @@ export function writeCatalog(payload) {
     "Registry: /skills.json",
     "Catalog manifest: /catalog/manifest.json",
     "Agent onboarding: /AGENTS.md",
+    "Creative Studio Playbook: /playbooks/creative-studio.md",
     "On-demand router: /aim-skills-mcp.mjs",
     "Router installer: /router.sh",
     "",

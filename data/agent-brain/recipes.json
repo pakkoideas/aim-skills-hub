@@ -114,7 +114,7 @@
           "install": "Download the add-on zip from the Releases page (README links releases for Send to Unreal and UE to Rigify), then install in Blender."
         }
       ],
-      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- unreal-realistic-worlds claude"
+      "oneCommandInstall": "curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- unreal-realistic-worlds claude"
     },
     {
       "id": "godot-cpp-rust-games",
@@ -217,7 +217,7 @@
           "install": "git clone https://github.com/rive-app/rive-runtime.git and build per README / platform bindings (Apple, Android, Flutter, Unity, Unreal, Web)"
         }
       ],
-      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- game-dev-engines claude"
+      "oneCommandInstall": "curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- game-dev-engines claude"
     },
     {
       "id": "blender-usd-character",
@@ -305,10 +305,10 @@
           "license": "GPL",
           "licenseClass": "fetch-only-restricted",
           "commercialSafe": false,
-          "install": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- add blender/blender claude"
+          "install": "curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- add blender/blender claude"
         }
       ],
-      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- 3d-modeling-rigging claude"
+      "oneCommandInstall": "curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- 3d-modeling-rigging claude"
     },
     {
       "id": "real-3d-cities",
@@ -400,7 +400,7 @@
           "install": "git clone https://github.com/Persival-GmbH/asam-openx-assets.git"
         }
       ],
-      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- real-3d-cities claude"
+      "oneCommandInstall": "curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- real-3d-cities claude"
     },
     {
       "id": "procedural-vfx-fluids",
@@ -491,7 +491,7 @@
           "install": "git clone https://github.com/HarukiExplorer/TsubuNova.git"
         }
       ],
-      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- previz-desktop-gpu claude"
+      "oneCommandInstall": "curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- previz-desktop-gpu claude"
     },
     {
       "id": "film-color-editorial",
@@ -559,7 +559,7 @@
           "install": "No command; README links build docs"
         }
       ],
-      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- previz-desktop-gpu claude"
+      "oneCommandInstall": "curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- previz-desktop-gpu claude"
     },
     {
       "id": "browser-realtime-vfx-nle",
@@ -672,7 +672,7 @@
           "install": "npm install @sparkjsdev/spark"
         }
       ],
-      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- previz-browser-vfx claude"
+      "oneCommandInstall": "curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- previz-browser-vfx claude"
     },
     {
       "id": "browser-realtime-design",
@@ -786,7 +786,7 @@
           "install": "git clone https://github.com/onlook-dev/onlook.git"
         }
       ],
-      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- previz-browser-vfx claude"
+      "oneCommandInstall": "curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- previz-browser-vfx claude"
     },
     {
       "id": "desktop-tauri-gpu-studio",
@@ -888,7 +888,7 @@
           "install": "No command; README covers drivers and builds"
         }
       ],
-      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- previz-desktop-gpu claude"
+      "oneCommandInstall": "curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- previz-desktop-gpu claude"
     },
     {
       "id": "ios-pocket-arkit",
@@ -977,7 +977,7 @@
           "install": "git clone https://github.com/william-wei-zhu/opencities && cd opencities && npm install ; or npm install opencities three"
         }
       ],
-      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- previz-ios-pocket claude"
+      "oneCommandInstall": "curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- previz-ios-pocket claude"
     },
     {
       "id": "spatial-audio-music",
@@ -1046,7 +1046,7 @@
           "install": "pip install chatterbox-tts ; pip install -e ."
         }
       ],
-      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- game-dev-engines claude"
+      "oneCommandInstall": "curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- game-dev-engines claude"
     },
     {
       "id": "live-virtual-production",
@@ -1136,7 +1136,7 @@
           "install": "npm i yjs y-websocket"
         }
       ],
-      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- unreal-realistic-worlds claude"
+      "oneCommandInstall": "curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- unreal-realistic-worlds claude"
     },
     {
       "id": "webgpu-ocean-set",
@@ -1202,7 +1202,7 @@
           "install": "git clone --depth=1 https://github.com/mrdoob/three.js.git (or npm install three)"
         }
       ],
-      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- previz-browser-vfx claude"
+      "oneCommandInstall": "curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- previz-browser-vfx claude"
     },
     {
       "id": "layout-text-stack",
@@ -1281,7 +1281,7 @@
           "install": "cargo run -p vello_cpu_winit --release"
         }
       ],
-      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- previz-browser-vfx claude"
+      "oneCommandInstall": "curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- previz-browser-vfx claude"
     },
     {
       "id": "react-visual-editors",
@@ -1347,7 +1347,7 @@
           "install": "npm i yjs y-websocket"
         }
       ],
-      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- previz-browser-vfx claude"
+      "oneCommandInstall": "curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- previz-browser-vfx claude"
     },
     {
       "id": "isometric-wargame",
@@ -1436,7 +1436,7 @@
           "install": "git clone https://github.com/william-wei-zhu/opencities && cd opencities && npm install ; or npm install opencities three"
         }
       ],
-      "oneCommandInstall": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- game-dev-engines claude"
+      "oneCommandInstall": "curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- game-dev-engines claude"
     },
     {
       "id": "ue5-photoreal-fitness-route",

@@ -14,7 +14,7 @@
         "python-cuda"
       ],
       "path": "/playbooks/openusd.md",
-      "install": "curl -fsSL https://aim-skills-hub.apps.grok.bot/install.sh | sh -s -- add pixaranimationstudios/openusd claude"
+      "install": "curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- add pixaranimationstudios/openusd claude"
     },
     {
       "slug": "openvdb",
