@@ -46,3 +46,17 @@ echo "Codex (~/.codex/config.toml): [mcp_servers.aim-skills-hub] command = \"nod
 echo "Gemini/Neon (~/.gemini/settings.json): \"aim-skills-hub\": { \"command\": \"node\", \"args\": [\"$CACHE/aim-skills-mcp.mjs\", \"--mcp\"] }"
 echo
 echo "Do not dump $HUB/skills.json into context. Query top 5–10 skills per task."
+
+echo
+echo "Creative Studio Playbook & Loadouts ($HUB/playbooks/creative-studio.md):"
+echo "  Sizzle / Trailer:  curl -fsSL $HUB/install.sh | sh -s -- sizzle-trailer claude"
+echo "  Editing / NLEs:    curl -fsSL $HUB/install.sh | sh -s -- editing-nle claude"
+echo "  Filmmaking:        curl -fsSL $HUB/install.sh | sh -s -- filmmaking-preprod claude"
+echo "  Music Video:       curl -fsSL $HUB/install.sh | sh -s -- music-video claude"
+echo "  Color & VFX:       curl -fsSL $HUB/install.sh | sh -s -- color-vfx-post claude"
+echo "  Motion & Titles:   curl -fsSL $HUB/install.sh | sh -s -- motion-titles claude"
+echo "  Captions & Dub:    curl -fsSL $HUB/install.sh | sh -s -- captions-localization claude"
+echo "  Delivery & QC:     curl -fsSL $HUB/install.sh | sh -s -- delivery-qc claude"
+echo "  Audio Post:        curl -fsSL $HUB/install.sh | sh -s -- audio-post claude"
+echo "  Music / DAWs:      curl -fsSL $HUB/install.sh | sh -s -- music-production claude"
+echo "  Photo & Design:    curl -fsSL $HUB/install.sh | sh -s -- photo-design claude"

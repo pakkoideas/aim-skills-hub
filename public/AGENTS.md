@@ -89,3 +89,14 @@ The hub is blocked from search engines. Don't post the link anywhere public.
 - If you find a good tool that isn't in the hub, note its GitHub URL and license and send it to Pakko so the morning scout can check it.
 
 Prompt version: Dec 28, 2026
+
+## Creative Studio Playbook & Post-Production Loadouts
+
+For post-production, NLE editing, sizzle reels, trailers, filmmaking, music videos, color/VFX, motion titles, captions/dubbing, delivery QC, audio post, music production, and photo/design automation (across Previz, Unreal/Godot game trailers, iFIT fitness content, VFX, and audio), read:
+- **Creative Studio Playbook:** `/playbooks/creative-studio.md` (https://pakkoideas.github.io/aim-skills-hub/playbooks/creative-studio.md)
+
+One-command creative packs (swap `claude` for `codex` or `gemini`):
+- `editing-nle`, `sizzle-trailer`, `filmmaking-preprod`, `music-video`, `color-vfx-post`, `motion-titles`, `captions-localization`, `delivery-qc`, `audio-post`, `music-production`, `photo-design`
+```
+curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- <pack> claude
+```
