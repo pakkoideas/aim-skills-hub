@@ -17,7 +17,7 @@ PACKS = PUBLIC / "packs"
 SRC = ROOT / "data" / "pack-src"
 SKILLS = PUBLIC / "skills.json"
 INSTALL = ROOT / "data" / "install.json"
-HUB = "https://aim-skills-hub.apps.grok.bot"
+HUB = "https://pakkoideas.github.io/aim-skills-hub"
 
 PERMISSIVE = {
     "MIT",

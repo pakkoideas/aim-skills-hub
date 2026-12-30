@@ -14,7 +14,7 @@ INDEX = PACKS / "index.json"
 SKILLS = PUBLIC / "skills.json"
 BRAIN = ROOT / "data" / "agent-brain"
 PLAYBOOKS_DIR = PUBLIC / "playbooks"
-HUB = "https://aim-skills-hub.apps.grok.bot"
+HUB = "https://pakkoideas.github.io/aim-skills-hub"
 
 import sys
 
