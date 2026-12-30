@@ -29,6 +29,24 @@ In the lists below, **(new)** marks an entry added to the `speed-architecture` p
 
 ---
 
+## Current Previz state (Studio audit, Dec 29, 2026, Lovable commit 47f0b27)
+
+- **Local-first:** Partially implemented. An IndexedDB read cache (`src/lib/kept/store.ts`) covers Home, the Infinitum board and projects. Edit stores media in OPFS. There is no CRDT yet; co-editing uses live patches where the last write wins. There is no offline edit queue.
+- **WebCodecs:** Used only in Edit, with Mediabunny in `projector.worker.ts` on half-size proxies. Keyframe and Director still use plain video.
+- **Workers:** About 50 workers and 12 Rust/WASM engines. WebGPU is only detected. CineForge uses three.js on WebGL.
+- **Virtualization:** Director uses TanStack Virtual and Keyframe uses VirtualMasonry. The Storyboard board does not window its cards.
+- **Optimistic UI and prefetch:** React Query uses `onMutate` with rollback. Idle prefetch runs through `use-ahead.ts`, and code chunks load on pointerdown. Prefetching on hover is inconsistent.
+- **Streaming generations:** Job status arrives through Supabase Realtime. There is no first-frame or low-resolution interim preview.
+- **Shared core:** There is one web codebase. Desktop already uses Tauri 2 (`desktop/`), which wraps the live site. MCP is a thin Vercel proxy over Supabase functions. There is no `packages/` directory and there are no workspaces. The iOS app (previz-pocket-cam) has not been verified.
+- **Performance CI:** A board-perf job tests boards of 300, 1,000 and 3,000 cards. It was last noted as failing on main since Oct 24; its current state has not been verified. `check-perf.mjs` defines bundle budgets, but CI does not run them. There is no Lighthouse CI, Playwright performance testing or size-limit.
+
+**Build these three first:**
+1. Window the Storyboard board and add a board-size check to CI.
+2. Open Storyboard, Keyframe and Director from the kept cache, refresh the data in the background, and prefetch on hover.
+3. Add interim generation previews to Keyframe and Director, after checking which engines emit them.
+
+---
+
 ## 1. Local-first data and sync
 
 **What it is:** The app keeps projects, boards, shots and notes in storage on the device (IndexedDB, OPFS, or SQLite compiled to WebAssembly). Reads and writes happen locally first. Changes sync to the server and to other devices in the background. CRDTs (conflict-free replicated data types) such as Yjs, Automerge and Loro merge edits made on two devices without losing either one.
@@ -191,7 +209,7 @@ cargo install wasm-pack
 - [ ] Move shared logic (project format, timeline, shot model, sync) into one package with no UI code.
 - [ ] Define one project file format and version it, so every platform reads the same files.
 - [ ] Put platform-specific storage and file access behind a small adapter per platform.
-- [ ] Consider Tauri for desktop if the current shell is heavy; compare startup time and app size before switching.
+- [ ] Keep Previz desktop on its existing Tauri 2 shell (`desktop/`), which wraps the live site. Measure startup time and app size when optimizing desktop.
 - [ ] Add a shared test suite that runs the core logic once and is used by every version.
 
 ## 8. Performance guardrails
