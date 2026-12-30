@@ -516,7 +516,7 @@
       "id": "music-production",
       "name": "Music Production & DAWs",
       "summary": "Reaper/ReaScript, Ableton, Ardour, MIDI, synthesizers, CLAP/VST plugins, mixing, mastering, and music scoring.",
-      "entryCount": 687,
+      "entryCount": 685,
       "vendoredSkillCount": 336,
       "manifest": "/packs/music-production.json",
       "page": "/packs/music-production.html",
