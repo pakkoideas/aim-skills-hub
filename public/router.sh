@@ -60,3 +60,7 @@ echo "  Delivery & QC:     curl -fsSL $HUB/install.sh | sh -s -- delivery-qc cla
 echo "  Audio Post:        curl -fsSL $HUB/install.sh | sh -s -- audio-post claude"
 echo "  Music / DAWs:      curl -fsSL $HUB/install.sh | sh -s -- music-production claude"
 echo "  Photo & Design:    curl -fsSL $HUB/install.sh | sh -s -- photo-design claude"
+
+echo
+echo "Speed & Architecture Playbook ($HUB/playbooks/speed-architecture.md), load before touching Previz code:"
+echo "  Speed & Architecture:  curl -fsSL $HUB/install.sh | sh -s -- speed-architecture claude"

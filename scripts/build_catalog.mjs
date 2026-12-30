@@ -431,6 +431,7 @@ export function writeCatalog(payload) {
     "Catalog manifest: /catalog/manifest.json",
     "Agent onboarding: /AGENTS.md",
     "Creative Studio Playbook: /playbooks/creative-studio.md",
+    "Speed & Architecture Playbook (load before touching Previz code): /playbooks/speed-architecture.md",
     "On-demand router: /aim-skills-mcp.mjs",
     "Router installer: /router.sh",
     "",

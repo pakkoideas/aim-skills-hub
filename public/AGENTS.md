@@ -100,3 +100,14 @@ One-command creative packs (swap `claude` for `codex` or `gemini`):
 ```
 curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- <pack> claude
 ```
+
+## Speed & Architecture Playbook (load before touching Previz code)
+
+Before changing AIM Previz code for any version (web, desktop, iOS, MCP, API), read:
+- **Speed & Architecture Playbook:** `/playbooks/speed-architecture.md` (https://pakkoideas.github.io/aim-skills-hub/playbooks/speed-architecture.md)
+
+It covers local-first data and sync, WebCodecs scrubbing, workers and WebGPU, virtualized storyboard grids, optimistic UI and prefetch, streaming previews, one shared core across platforms, and performance guardrails, with a run order and performance budget goals.
+
+```bash
+curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- speed-architecture claude
+```
