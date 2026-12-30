@@ -268,3 +268,164 @@ These are targets to aim for. They are not claims about how fast Previz is today
 | Lighthouse performance score (web, desktop profile) | 90 or higher |
 
 Pack install: `curl -fsSL https://pakkoideas.github.io/aim-skills-hub/install.sh | sh -s -- speed-architecture claude`
+
+---
+
+## Mapping Studio audit gaps to the v2 layer
+
+| Studio audit gap (Dec 29, 2026) | Previz rooms affected | What v2 adds |
+| --- | --- | --- |
+| No CRDT; kept IndexedDB cache is partial; no offline edit queue | Infinitum, Storyboard, Script, Keyframe, Director | Automerge + `automerge-repo`, `y-webrtc`, `loro-prosemirror`, plus the Yjs adapters already on the hub, PowerSync server, InstantDB, Convex client |
+| WebCodecs used only in Edit; Keyframe and Director still use plain `<video>` | Keyframe, Director | MP4Box.js (already on the hub), `mp4-muxer`, `webm-muxer`, `extendable-media-recorder`, `libav.js` (restricted, fetch-from-source), WebCodecs and MediaCapture Transform specs |
+| Storyboard board is not virtualized; board-perf CI failing or unverified | Storyboard, Infinitum | Fine-grained state (`legend-state`, `jotai`, `valtio`, `nanostores`), `react/compiler` (Oxc port), `compressed-size-action`, Perfetto traces, `stats.js`, `0x`, Clinic.js |
+| No interim generation previews | Keyframe, Director | BlurHash, ThumbHash, `wasm-vips`, `jSquash`, `cavif-rs`, `mozjpeg`, `UPNG.js`, `fflate`, Web Streams |
+| WebGPU only detected; CineForge on WebGL | CineForge | `webgpu-samples`, `gsplat.js`, `gaussian-splatting-web`, `compute_rasterizer`, `nanite-webgpu`, `glslx` |
+| Desktop Tauri 2 wraps the live site; no `packages/` shared core | Desktop, Web, iOS | Tauri runtime crates (`wry`, `tao`, `muda`, `window-vibrancy`, `tauri-action`, `cargo-mobile2`, `tauri-plugin-oauth`), Rust/WASM bridges (`wit-bindgen`, `cxx`, `neon`, `rayon`) |
+| No durable queue or GPU job orchestration layer for generation jobs | Keyframe, Director, backend | `workerd`, `workers-rs`, `nitro`, `unstorage`, `qstash-js`, `workflow-js`, Temporal TypeScript SDK, River, Modal, RunPod, Kueue, KAI-Scheduler |
+| iOS app (`previz-pocket-cam`) unverified | iOS | `legend-list`, `flash-list`, `op-sqlite`, `react-native-worklets-core`, `react-native-video`, Swift Async Algorithms, Swift NIO, `swift-sharing`, Nuke, Kingfisher |
+
+---
+
+## 9. CRDT persistence, adapters and sync servers
+
+**What it is:** The first playbook listed core CRDT engines (Yjs, Loro) and sync clients. Real multi-device editing also needs storage adapters, wire protocols, rich-text bindings and a sync server so local edits survive reloads and merge across tabs and machines.
+
+**Where it fits in Previz:**
+- **Storyboard and Infinitum:** `automerge/automerge` + `automerge/automerge-repo`, or the Yjs adapters already on the hub (`y-indexeddb`, `y-protocols`), replace last-write-wins patches and add an offline edit queue.
+- **Script:** `loro-dev/loro-prosemirror` binds Loro to ProseMirror for collaborative script editing.
+- **Self-hosted sync:** `powersync-ja/powersync-service` pairs with the PowerSync client already on the hub. `instantdb/instant` and `convex/convex-js` cover hosted or self-hosted reactive sync.
+- **Peer-to-peer rooms:** `yjs/y-webrtc` works for review rooms where low server load matters and the participant count is small.
+
+**Tools in wave-speed2**
+- Commercial-safe: `automerge/automerge` (MIT), `automerge/automerge-repo` (MIT), `instantdb/instant` (Apache-2.0), `yjs/y-webrtc` (MIT), `powersync-ja/powersync-service` (Apache-2.0), `convex/convex-js` (Apache-2.0), `loro-dev/loro-prosemirror` (MIT).
+- Restricted (fetch-from-source): `dxos/dxos` (FSL-1.1-Apache-2.0).
+
+---
+
+## 10. OPFS and browser file-system caching
+
+**What it is:** Large video clips, rendered keyframes and proxy filmstrips should not sit inside IndexedDB blobs or be re-downloaded on every room switch. OPFS (Origin Private File System) and the File System Access API let the web app cache media as files, with fallbacks where browsers differ.
+
+**Where it fits in Previz:**
+- **Edit, Keyframe and Director:** Previz Edit already writes media to OPFS. `GoogleChromeLabs/browser-fs-access` gives a clean export and workspace-folder flow with legacy fallback. `streamich/memfs` and `jvilk/BrowserFS` help test file-backed caches in CI without a browser. `jlongster/absurd-sql` is a reference for SQLite-over-IndexedDB when OPFS is unavailable.
+
+**Tools in wave-speed2**
+- Commercial-safe: `GoogleChromeLabs/browser-fs-access` (Apache-2.0), `streamich/memfs` (Apache-2.0), `jvilk/BrowserFS` (MIT), `filerjs/filer` (BSD-2-Clause), `jlongster/absurd-sql` (MIT).
+- Restricted (fetch-from-source): `zen-fs/core` (LGPL-3.0), `whatwg/fs` (CC-BY-4.0), `WICG/file-system-access` (Custom).
+
+---
+
+## 11. WebGPU compute, splats and meshlet rendering
+
+**What it is:** WebGPU exposes compute shaders in the browser, which unlocks GPU sorting for 3D Gaussian splats, point-cloud rasterization and real-time video effects without blocking the main thread.
+
+**Where it fits in Previz:**
+- **CineForge:** CineForge currently runs three.js on WebGL, and WebGPU is only detected. `huggingface/gsplat.js` and `cvlab-epfl/gaussian-splatting-web` cover browser Gaussian splat viewing for real-location previz (alongside `sparkjsdev/spark`, already on the hub, and `WilliamLiu-1997/Gaussian-Splat-Lite` from the GitHub audit, also added in this update). `webgpu/webgpu-samples`, `m-schuetz/compute_rasterizer` and `Scthe/nanite-webgpu` provide reference compute-shader patterns. `evanw/glslx` checks and minifies shaders for the WebGL fallback path.
+
+**Tools in wave-speed2**
+- Commercial-safe: `webgpu/webgpu-samples` (BSD-3-Clause), `huggingface/gsplat.js` (MIT), `cvlab-epfl/gaussian-splatting-web` (Apache-2.0), `m-schuetz/compute_rasterizer` (MIT), `Scthe/nanite-webgpu` (MIT), `quadjr/aframe-gaussian-splatting` (MIT), `evanw/glslx` (MIT), `evanw/polywasm` (MIT).
+
+---
+
+## 12. WebTransport, Media over QUIC and WASM media muxing
+
+**What it is:** WebTransport and Media over QUIC (MoQ) stream low-latency video and data over QUIC without head-of-line blocking. On the client side, pure-TypeScript muxers and demuxers (`mp4box.js`, `mp4-muxer`, `webm-muxer`) pair with WebCodecs so browsers can scrub and export without loading a full ffmpeg.wasm build.
+
+**Where it fits in Previz:**
+- **Keyframe and Director:** Replace plain `<video>` elements with WebCodecs decoding fed by MP4Box.js (already on the hub as the npm entry `mp4box`), and export MP4 or WebM proxies using `Vanilagy/mp4-muxer` and `Vanilagy/webm-muxer` inside a worker.
+- **Live review and remote GPU preview:** `moqtail/moqtail`, `facebookexperimental/moq-encoder-player`, `Eyevinn/warp-player` and `quic-go/webtransport-go` give a path to stream live render frames from a remote GPU worker straight to the browser.
+
+**Tools in wave-speed2**
+- Commercial-safe: `Vanilagy/mp4-muxer` (MIT), `Vanilagy/webm-muxer` (MIT), `chrisguttandin/extendable-media-recorder` (MIT), `phoboslab/jsmpeg` (MIT), `GoogleChromeLabs/web-audio-samples` (Apache-2.0), `moqtail/moqtail` (Apache-2.0), `facebookexperimental/moq-encoder-player` (MIT), `Eyevinn/warp-player` (MIT), `quic-go/webtransport-go` (MIT), `google/quiche` (BSD-3-Clause), `aiortc/aioquic` (BSD-3-Clause), `litespeedtech/lsquic` (MIT / BSD-3-Clause), `webrtc/samples` (BSD-3-Clause).
+- Restricted (fetch-from-source): `Yahweasel/libav.js` (LGPL per LICENSE.md), `meetecho/janus-gateway` (GPL-3.0), `w3c/webcodecs` (Custom), `w3c/mediacapture-transform` (Custom), `w3c/webtransport` (Custom), `moq-wg/moq-transport` (Custom).
+
+---
+
+## 13. Tauri 2 desktop runtime and Rust/WASM shared core
+
+**What it is:** Tauri 2's core crates (`wry`, `tao`, `muda`, `window-vibrancy`) and build tooling (`tauri-action`, `cargo-mobile2`, `tauri-plugin-oauth`) let the desktop app go beyond wrapping the live site. Paired with Rust/WASM/Node interop crates (`wit-bindgen`, `cxx`, `neon`, `rayon`), heavy local media tasks can run once in Rust and compile to both desktop sidecars and browser WASM.
+
+**Where it fits in Previz:**
+- **Desktop app (`desktop/`):** Move local cache indexing, thumbnail generation (the `image` crate, already on the hub, plus `rayon-rs/rayon`) and OAuth callback handling (`tauri-community/tauri-plugin-oauth`) into native Rust commands instead of doing everything inside the webview.
+- **Shared core:** Use `bytecodealliance/wit-bindgen` to define typed interfaces shared by WASM (web) and native Rust (Tauri desktop).
+
+**Tools in wave-speed2**
+- Commercial-safe: `tauri-community/tauri-plugin-oauth` (MIT OR Apache-2.0), `tauri-apps/wry` (MIT OR Apache-2.0), `tauri-apps/tao` (Apache-2.0), `tauri-apps/muda` (MIT OR Apache-2.0), `tauri-apps/window-vibrancy` (MIT OR Apache-2.0), `tauri-apps/fix-path-env-rs` (Apache-2.0), `tauri-apps/tauri-action` (MIT), `tauri-apps/cargo-mobile2` (MIT OR Apache-2.0), `tauri-apps/create-tauri-app` (MIT OR Apache-2.0), `tauri-apps/awesome-tauri` (MIT), `tauri-apps/tauri-docs` (MIT), `bytecodealliance/wit-bindgen` (MIT OR Apache-2.0), `dtolnay/cxx` (MIT OR Apache-2.0), `neon-bindings/neon` (MIT OR Apache-2.0), `rayon-rs/rayon` (MIT OR Apache-2.0).
+- Restricted (fetch-from-source): `crabnebula-dev/devtools` (MIT OR Apache-2.0 for instrumentation; PolyForm Noncommercial for the rest).
+
+---
+
+## 14. Fine-grained reactivity, React Compiler and navigation preload
+
+**What it is:** Re-rendering an entire storyboard or timeline when one shot updates wastes frame budget. Atomic state (`jotai`, `valtio`, `legend-state`, `nanostores`) and automatic memoization (`react/compiler`) restrict updates to the single card or playhead that changed. Navigation speculation rules preload the next room before click.
+
+**Where it fits in Previz:**
+- **Storyboard and Infinitum:** Bind each shot card to an atomic store slice so generation progress updates do not re-render neighboring cards.
+- **Room switching:** Pair hover prefetch with the Speculation Rules patterns in `WICG/nav-speculation` and route loaders in `remix-run/react-router`.
+
+**Tools in wave-speed2**
+- Commercial-safe: `react/compiler` (MIT), `legendapp/legend-state` (MIT), `pmndrs/jotai` (MIT), `pmndrs/valtio` (MIT), `nanostores/nanostores` (MIT), `solidjs/solid` (MIT), `QwikDev/qwik` (MIT), `developit/mitt` (MIT), `sindresorhus/emittery` (MIT), `remix-run/react-router` (MIT).
+- Restricted (fetch-from-source): `WICG/nav-speculation` (Custom).
+
+---
+
+## 15. Progressive image previews and client-side transcoding
+
+**What it is:** Instead of empty spinners while a 4K frame downloads or generates, store a tiny placeholder hash (BlurHash or ThumbHash, tens of bytes) alongside the shot record so cards paint on the first frame. Compress and resize frames in a worker with WASM codecs (`wasm-vips`, `jSquash`, `UPNG.js`) or on the server or edge (ipx, already on the hub).
+
+**Where it fits in Previz:**
+- **Storyboard, Keyframe and Director:** Store a ThumbHash (`evanw/thumbhash`) or BlurHash (`woltapp/blurhash`) on every shot row in the kept cache. Cards render a colored preview immediately on project open, then swap in the full frame. When a generation engine emits an interim step image, stream it over the job channel and decode off-thread with `jamsinclair/jSquash` or `kleisauke/wasm-vips`.
+
+**Tools in wave-speed2**
+- Commercial-safe: `evanw/thumbhash` (MIT), `woltapp/blurhash` (MIT), `kleisauke/wasm-vips` (MIT), `jamsinclair/jSquash` (Apache-2.0), `mozilla/mozjpeg` (BSD-3-Clause), `kornelski/cavif-rs` (BSD-3-Clause), `photopea/UPNG.js` (MIT), `101arrowz/fflate` (MIT), `nodeca/pako` (MIT), `MattiasBuelens/web-streams-polyfill` (MIT).
+- Restricted (fetch-from-source): `whatwg/streams` (CC-BY-4.0), `calibreapp/image-actions` (GPL-3.0).
+
+---
+
+## 16. Edge caching, durable job queues and GPU schedulers
+
+**What it is:** Video and image generation jobs take seconds to minutes, fail intermittently, and span multiple providers (fal.ai, Atlas Cloud, self-hosted ComfyUI). Durable workflow engines and edge queues handle retries, rate limits, fan-out across parallel scenes and webhook delivery without dropping jobs.
+
+**Where it fits in Previz:**
+- **Keyframe and Director generation pipeline:** Replace fire-and-forget edge calls with a durable queue: `temporalio/sdk-typescript` or `upstash/workflow-js` + `upstash/qstash-js` for serverless, or `riverqueue/river` directly on the existing Postgres database. Use `vercel/async-sema` to bound concurrent provider calls.
+- **Edge cache:** `cloudflare/workerd`, `nitrojs/nitro` and `unjs/unstorage` cache signed asset metadata and thumbnails near the user.
+- **Self-hosted GPU bursts:** `modal-labs/modal-client` and `runpod/runpod-python` for serverless GPU workers; `kubernetes-sigs/kueue` and `kai-scheduler/KAI-Scheduler` when running dedicated Kubernetes GPU pools.
+
+**Tools in wave-speed2**
+- Commercial-safe: `cloudflare/workerd` (Apache-2.0), `cloudflare/workers-rs` (Apache-2.0), `nitrojs/nitro` (MIT), `unjs/unstorage` (MIT), `h3js/h3` (MIT), `unjs/ofetch` (MIT), `upstash/qstash-js` (MIT), `upstash/workflow-js` (MIT), `temporalio/sdk-typescript` (MIT), `riverqueue/river` (MPL-2.0), `vercel/async-sema` (MIT), `modal-labs/modal-client` (Apache-2.0), `modal-labs/modal-examples` (MIT), `runpod/runpod-python` (MIT), `kubernetes-sigs/kueue` (Apache-2.0), `kai-scheduler/KAI-Scheduler` (Apache-2.0).
+
+---
+
+## 17. Profiling, trace analysis and PR size gates
+
+**What it is:** Beyond Lighthouse CI and `size-limit`, PR-level compressed-size comments catch bundle growth during code review, and trace/flamegraph profilers pinpoint main-thread stalls and Node worker bottlenecks.
+
+**Where it fits in Previz:**
+- **CI:** Add `preactjs/compressed-size-action` on every pull request alongside the fixed `board-perf` job and `check-perf.mjs` bundle budgets.
+- **Deep profiling:** Use `google/perfetto` for Chromium and WebGL/WebGPU frame traces, `mrdoob/stats.js` as a dev-only FPS overlay in CineForge, and `clinicjs/node-clinic` or `davidmarkclements/0x` on server and proxy routes.
+
+**Tools in wave-speed2**
+- Commercial-safe: `google/perfetto` (Apache-2.0), `clinicjs/node-clinic` (MIT), `davidmarkclements/0x` (MIT), `mrdoob/stats.js` (MIT), `preactjs/compressed-size-action` (MIT), `vitejs/vite-plugin-react` (MIT), `developit/microbundle` (MIT).
+
+---
+
+## 18. Mobile and iOS performance (`previz-pocket-cam`)
+
+**What it is:** Whether `previz-pocket-cam` ships in Swift or React Native, the same rules apply: virtualized lists, fast local SQLite, off-thread image caching and structured concurrency so camera capture and shot review stay smooth.
+
+**Where it fits in Previz:**
+- **If Swift native:** `apple/swift-async-algorithms` for structured camera and upload streams, `pointfreeco/swift-sharing` for shared local state, `kean/Nuke` or `onevcat/Kingfisher` for disk/memory image caching, and `apple/swift-openapi-generator` for typed API clients.
+- **If React Native:** `legendapp/legend-list` or `shopify/flash-list` for shot grids, `op-engineering/op-sqlite` for local projects, `margelo/react-native-worklets-core` for off-JS-thread frame work, and `TheWidlarzGroup/react-native-video` for playback.
+
+**Tools in wave-speed2**
+- Commercial-safe: `legendapp/legend-list` (MIT), `shopify/flash-list` (MIT), `op-engineering/op-sqlite` (MIT), `margelo/react-native-worklets-core` (MIT), `react-native-webview/react-native-webview` (MIT), `TheWidlarzGroup/react-native-video` (MIT), `apple/swift-async-algorithms` (Apache-2.0), `apple/swift-collections` (Apache-2.0), `apple/swift-algorithms` (Apache-2.0), `apple/swift-nio` (Apache-2.0), `apple/swift-openapi-generator` (Apache-2.0), `pointfreeco/swift-sharing` (MIT), `kean/Nuke` (MIT), `onevcat/Kingfisher` (MIT), `SDWebImage/SDWebImage` (MIT), `Alamofire/Alamofire` (MIT).
+
+---
+
+## What to build first for Previz
+
+Ordered by impact on the gaps Studio found in commit `47f0b27`:
+
+1. **Window Storyboard, add ThumbHash placeholders, and turn on PR perf gates.** Virtualize the Storyboard card grid (closing the biggest UI gap), store a tiny `evanw/thumbhash` string per shot so cards paint before images finish decoding, fix the `board-perf` CI job, and wire `check-perf.mjs` plus `preactjs/compressed-size-action` into PR checks.
+2. **Open every room from the kept cache with hover prefetch and a local offline queue.** Extend `src/lib/kept/store.ts` to Storyboard, Keyframe and Director so room switches render from local storage immediately and refresh in the background; add consistent hover prefetch; stage `automerge/automerge-repo` or `yjs/y-indexeddb` for the offline edit queue and conflict-free board edits.
+3. **Add interim generation previews and WebCodecs scrubbing to Keyframe and Director.** Check which fal.ai and Atlas Cloud endpoints return partial frames or progress ticks, push those over the job stream (backed by a durable queue like `riverqueue/river` on Postgres or `upstash/workflow-js`), and replace plain `<video>` scrubbing in Keyframe and Director with WebCodecs plus `gpac/mp4box.js` and `Vanilagy/mp4-muxer`.
