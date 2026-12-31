@@ -133,12 +133,18 @@ function Install-AppOs {
 }
 
 function Parse-InstallSpec([string]$Raw) {
+  if ($Raw -match "^hf-space:(.+)$") { return @{ Registry = "hf-space"; Spec = $Matches[1] } }
+  if ($Raw -match "^hf-dataset:(.+)$") { return @{ Registry = "hf-dataset"; Spec = $Matches[1] } }
   if ($Raw -match "^(hf|huggingface):(.+)$") { return @{ Registry = "huggingface"; Spec = $Matches[2] } }
+  if ($Raw -match "^gitlab:(.+)$") { return @{ Registry = "gitlab"; Spec = $Matches[1] } }
+  if ($Raw -match "^codeberg:(.+)$") { return @{ Registry = "codeberg"; Spec = $Matches[1] } }
   if ($Raw -match "^pypi:(.+)$") { return @{ Registry = "pypi"; Spec = $Matches[1] } }
   if ($Raw -match "^npm:(.+)$") { return @{ Registry = "npm"; Spec = $Matches[1] } }
   if ($Raw -match "^cargo:(.+)$") { return @{ Registry = "cargo"; Spec = $Matches[1] } }
-  if ($Raw -match "^comfyui:(.+)$") { return @{ Registry = "comfyui"; Spec = $Matches[1] } }
+  if ($Raw -match "^(comfyui|comfy):(.+)$") { return @{ Registry = "comfyui"; Spec = $Matches[2] } }
+  if ($Raw -match "^blender-ext:(.+)$") { return @{ Registry = "blender-ext"; Spec = $Matches[1] } }
   if ($Raw -match "^blender:(.+)$") { return @{ Registry = "blender"; Spec = $Matches[1] } }
+  if ($Raw -match "^godot-asset:(.+)$") { return @{ Registry = "godot-asset"; Spec = $Matches[1] } }
   if ($Raw -match "^mcp:(.+)$") { return @{ Registry = "mcp"; Spec = $Matches[1] } }
   if ($Raw -match "^github:(.+)$") { return @{ Registry = "github"; Spec = $Matches[1] } }
   return @{ Registry = "github"; Spec = $Raw }
@@ -197,14 +203,57 @@ function Install-HuggingFace([string]$Repo, [string]$Harness) {
   Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue
 }
 
+function Install-GitHost([string]$Repo, [string]$Harness, [string]$HostName, [string]$Tag, [string]$PathPrefix = "") {
+  Write-Output "$Tag fetch: $Repo -> $Harness"
+  Write-Output "The AIM hub does not host these files."
+  $work = Join-Path ([System.IO.Path]::GetTempPath()) ("aim-$Tag-" + [guid]::NewGuid().ToString())
+  $clone = Join-Path $work "src"
+  $url = "https://$HostName/$PathPrefix$Repo.git"
+  Write-Output "Clone from source: $url"
+  if ($DryRun) {
+    Write-Output "Dry run: would clone $url"
+    return
+  }
+  New-Item -ItemType Directory -Force -Path $work | Out-Null
+  git clone --depth 1 $url $clone
+  $toolsRoot = Join-Path $HomeDir ".aim-skills"
+  $tools = Join-Path $toolsRoot ("$Tag-" + ($Repo -replace "/", "-"))
+  Write-Output "Keep source checkout: $tools"
+  New-Item -ItemType Directory -Force -Path $toolsRoot | Out-Null
+  Backup-IfNeeded $tools
+  Copy-Item -LiteralPath $clone -Destination $tools -Recurse -Force
+  Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue
+}
+
+function Install-BlenderExt([string]$Slug) {
+  Write-Output "Blender Extension: $Slug"
+  Write-Output "The AIM hub does not host these files."
+  Write-Output "Official page: https://extensions.blender.org/add-ons/$Slug/"
+  if (Get-Command blender -ErrorAction SilentlyContinue) { Invoke-OrDry "blender --command extension install $Slug"; return }
+  Write-Output "Install with Blender 4.2+: blender --command extension install $Slug"
+}
+
+function Install-GodotAsset([string]$AssetId) {
+  Write-Output "Godot Asset Library entry: $AssetId"
+  Write-Output "The AIM hub does not host these files."
+  Write-Output "Official page: https://godotengine.org/asset-library/asset/$AssetId"
+  Write-Output "Install via the Godot Editor AssetLib tab or download from the official page."
+}
+
 function Install-ComfyUi([string]$Repo) {
   Write-Output "ComfyUI custom node: $Repo"
   Write-Output "The AIM hub does not host these files."
-  $root = if ($env:COMFYUI_PATH) { $env:COMFYUI_PATH } else { Join-Path $HomeDir "ComfyUI" }
-  $dest = Join-Path (Join-Path $root "custom_nodes") ($Repo -replace "/", "-")
-  Write-Output "Clone into $dest (set COMFYUI_PATH to override)"
-  if ($DryRun) { Write-Output "Dry run: would clone https://github.com/$Repo.git -> $dest"; return }
-  git clone --depth 1 "https://github.com/$Repo.git" $dest
+  if ($Repo -like "*/*") {
+    $root = if ($env:COMFYUI_PATH) { $env:COMFYUI_PATH } else { Join-Path $HomeDir "ComfyUI" }
+    $dest = Join-Path (Join-Path $root "custom_nodes") ($Repo -replace "/", "-")
+    Write-Output "Clone into $dest (set COMFYUI_PATH to override)"
+    if ($DryRun) { Write-Output "Dry run: would clone https://github.com/$Repo.git -> $dest"; return }
+    git clone --depth 1 "https://github.com/$Repo.git" $dest
+    return
+  }
+  if (Get-Command comfy -ErrorAction SilentlyContinue) { Invoke-OrDry "comfy node registry-install $Repo"; return }
+  Write-Output "Install with Comfy CLI: comfy node registry-install $Repo"
+  Write-Output "Registry page: https://registry.comfy.org/nodes/$Repo"
 }
 
 function Install-RegistryAdd([string]$Raw, [string]$Harness) {
@@ -216,11 +265,17 @@ function Install-RegistryAdd([string]$Raw, [string]$Harness) {
   switch ($registry) {
     "github" { Install-FromSource $spec $Harness }
     "huggingface" { Install-HuggingFace $spec $Harness }
+    "hf-space" { Install-GitHost $spec $Harness "huggingface.co" "hf-space" "spaces/" }
+    "hf-dataset" { Install-GitHost $spec $Harness "huggingface.co" "hf-dataset" "datasets/" }
+    "gitlab" { Install-GitHost $spec $Harness "gitlab.com" "gitlab" }
+    "codeberg" { Install-GitHost $spec $Harness "codeberg.org" "codeberg" }
     "pypi" { Install-Pypi $spec }
     "npm" { Install-Npm $spec }
     "cargo" { Install-Cargo $spec }
     "comfyui" { Install-ComfyUi $spec }
     "blender" { Install-BlenderAddon $spec }
+    "blender-ext" { Install-BlenderExt $spec }
+    "godot-asset" { Install-GodotAsset $spec }
     "mcp" { Install-FromSource $spec $Harness }
     default { throw "Unknown registry: $registry" }
   }

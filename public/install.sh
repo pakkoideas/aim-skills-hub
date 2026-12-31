@@ -76,12 +76,18 @@ else
     *) usage ;;
   esac
   case "$ADD_REPO" in
+    hf-space:*) ADD_REGISTRY="hf-space"; ADD_SPEC="${ADD_REPO#hf-space:}" ;;
+    hf-dataset:*) ADD_REGISTRY="hf-dataset"; ADD_SPEC="${ADD_REPO#hf-dataset:}" ;;
     hf:*|huggingface:*) ADD_REGISTRY="huggingface"; ADD_SPEC="${ADD_REPO#*:}" ;;
+    gitlab:*) ADD_REGISTRY="gitlab"; ADD_SPEC="${ADD_REPO#gitlab:}" ;;
+    codeberg:*) ADD_REGISTRY="codeberg"; ADD_SPEC="${ADD_REPO#codeberg:}" ;;
     pypi:*) ADD_REGISTRY="pypi"; ADD_SPEC="${ADD_REPO#pypi:}" ;;
     npm:*) ADD_REGISTRY="npm"; ADD_SPEC="${ADD_REPO#npm:}" ;;
     cargo:*) ADD_REGISTRY="cargo"; ADD_SPEC="${ADD_REPO#cargo:}" ;;
-    comfyui:*) ADD_REGISTRY="comfyui"; ADD_SPEC="${ADD_REPO#comfyui:}" ;;
+    comfyui:*|comfy:*) ADD_REGISTRY="comfyui"; ADD_SPEC="${ADD_REPO#*:}" ;;
+    blender-ext:*) ADD_REGISTRY="blender-ext"; ADD_SPEC="${ADD_REPO#blender-ext:}" ;;
     blender:*) ADD_REGISTRY="blender"; ADD_SPEC="${ADD_REPO#blender:}" ;;
+    godot-asset:*) ADD_REGISTRY="godot-asset"; ADD_SPEC="${ADD_REPO#godot-asset:}" ;;
     mcp:*) ADD_REGISTRY="mcp"; ADD_SPEC="${ADD_REPO#mcp:}" ;;
     github:*) ADD_REGISTRY="github"; ADD_SPEC="${ADD_REPO#github:}" ;;
     *) ADD_REGISTRY="github"; ADD_SPEC="$ADD_REPO" ;;
@@ -100,7 +106,7 @@ need curl
 need mktemp
 if [ "$MODE" = "add" ]; then
   case "$ADD_REGISTRY" in
-    pypi|npm|cargo) ;;
+    pypi|npm|cargo|blender-ext|godot-asset) ;;
     *) need git ;;
   esac
 elif [ "$TARGET" = "all" ]; then
@@ -414,15 +420,102 @@ install_huggingface() {
   fi
 }
 
+install_hf_space() {
+  hf_space_repo="$1"
+  harness="$2"
+  echo "Hugging Face Space fetch: $hf_space_repo -> $harness"
+  echo "The AIM hub does not host these files."
+  src="$WORKDIR/src-hf-space-$(echo "$hf_space_repo" | tr '/' '-')"
+  clone_source "spaces/$hf_space_repo" "$src" "huggingface.co"
+  tools="$HOME/.aim-skills/hf-space-$(echo "$hf_space_repo" | tr '/' '-')"
+  echo "Keep source checkout: $tools"
+  if [ "$DRY" -eq 0 ]; then
+    backup_if_needed "$tools"
+    mkdir -p "$HOME/.aim-skills"
+    cp -R "$src" "$tools"
+  fi
+}
+
+install_hf_dataset() {
+  hf_ds_repo="$1"
+  harness="$2"
+  echo "Hugging Face Dataset fetch: $hf_ds_repo -> $harness"
+  echo "The AIM hub does not host these files."
+  src="$WORKDIR/src-hf-dataset-$(echo "$hf_ds_repo" | tr '/' '-')"
+  if command -v huggingface-cli >/dev/null 2>&1 && [ "$DRY" -eq 0 ]; then
+    echo "+ huggingface-cli download --repo-type dataset $hf_ds_repo --local-dir $src"
+    huggingface-cli download --repo-type dataset "$hf_ds_repo" --local-dir "$src" || clone_source "datasets/$hf_ds_repo" "$src" "huggingface.co"
+  else
+    clone_source "datasets/$hf_ds_repo" "$src" "huggingface.co"
+  fi
+  tools="$HOME/.aim-skills/hf-dataset-$(echo "$hf_ds_repo" | tr '/' '-')"
+  echo "Keep source checkout: $tools"
+  if [ "$DRY" -eq 0 ]; then
+    backup_if_needed "$tools"
+    mkdir -p "$HOME/.aim-skills"
+    cp -R "$src" "$tools"
+  fi
+}
+
+install_git_host() {
+  repo="$1"
+  harness="$2"
+  host="$3"
+  tag="$4"
+  echo "$tag fetch: $repo -> $harness"
+  echo "The AIM hub does not host these files."
+  src="$WORKDIR/src-$tag-$(echo "$repo" | tr '/' '-')"
+  clone_source "$repo" "$src" "$host"
+  tools="$HOME/.aim-skills/$tag-$(echo "$repo" | tr '/' '-')"
+  echo "Keep source checkout: $tools"
+  if [ "$DRY" -eq 0 ]; then
+    backup_if_needed "$tools"
+    mkdir -p "$HOME/.aim-skills"
+    cp -R "$src" "$tools"
+  fi
+}
+
+install_blender_ext() {
+  slug="$1"
+  echo "Blender Extension: $slug"
+  echo "The AIM hub does not host these files."
+  echo "Official page: https://extensions.blender.org/add-ons/$slug/"
+  if command -v blender >/dev/null 2>&1; then
+    run_or_echo "blender --command extension install $slug"
+    return 0
+  fi
+  echo "Install with Blender 4.2+: blender --command extension install $slug"
+}
+
+install_godot_asset() {
+  asset_id="$1"
+  echo "Godot Asset Library entry: $asset_id"
+  echo "The AIM hub does not host these files."
+  echo "Official page: https://godotengine.org/asset-library/asset/$asset_id"
+  echo "Install via the Godot Editor AssetLib tab or download from the official page."
+}
+
 install_comfyui() {
   repo="$1"
   echo "ComfyUI custom node: $repo"
   echo "The AIM hub does not host these files."
-  dest_root="${COMFYUI_PATH:-$HOME/ComfyUI}/custom_nodes"
-  name=$(echo "$repo" | tr '/' '-')
-  dest="$dest_root/$name"
-  echo "Clone into $dest (set COMFYUI_PATH to override)"
-  clone_source "$repo" "$dest"
+  case "$repo" in
+    */*)
+      dest_root="${COMFYUI_PATH:-$HOME/ComfyUI}/custom_nodes"
+      name=$(echo "$repo" | tr '/' '-')
+      dest="$dest_root/$name"
+      echo "Clone into $dest (set COMFYUI_PATH to override)"
+      clone_source "$repo" "$dest"
+      ;;
+    *)
+      if command -v comfy >/dev/null 2>&1; then
+        run_or_echo "comfy node registry-install $repo"
+      else
+        echo "Install with Comfy CLI: comfy node registry-install $repo"
+        echo "Registry page: https://registry.comfy.org/nodes/$repo"
+      fi
+      ;;
+  esac
 }
 
 install_mcp_repo() {
@@ -442,11 +535,17 @@ install_registry_add() {
   case "$registry" in
     github) install_from_source "$spec" "$harness" ;;
     huggingface) install_huggingface "$spec" "$harness" ;;
+    hf-space) install_hf_space "$spec" "$harness" ;;
+    hf-dataset) install_hf_dataset "$spec" "$harness" ;;
+    gitlab) install_git_host "$spec" "$harness" "gitlab.com" "gitlab" ;;
+    codeberg) install_git_host "$spec" "$harness" "codeberg.org" "codeberg" ;;
     pypi) install_pypi "$spec" ;;
     npm) install_npm "$spec" ;;
     cargo) install_cargo "$spec" ;;
     comfyui) install_comfyui "$spec" ;;
     blender) install_blender_addon "$spec" ;;
+    blender-ext) install_blender_ext "$spec" ;;
+    godot-asset) install_godot_asset "$spec" ;;
     mcp) install_mcp_repo "$spec" "$harness" ;;
     *) echo "Unknown registry: $registry" >&2; exit 2 ;;
   esac
