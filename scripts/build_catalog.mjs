@@ -11,7 +11,7 @@ const PUBLIC = join(ROOT, "public");
 const CATALOG = join(PUBLIC, "catalog");
 const CATALOG_TARGET = 777777;
 const SHARD_SIZE = 500;
-const REGISTRIES = ["github", "huggingface", "pypi", "npm", "cargo", "comfyui", "blender", "mcp", "asset"];
+const REGISTRIES = ["github", "huggingface", "pypi", "npm", "cargo", "comfyui", "blender", "mcp", "asset", "gitlab", "codeberg"];
 const RUNTIMES = [
   "browser-webgpu",
   "browser-wasm",
@@ -37,6 +37,8 @@ const PREFIX = {
   blender: "blender:",
   mcp: "mcp:",
   asset: "asset:",
+  gitlab: "gitlab:",
+  codeberg: "codeberg:",
 };
 
 function inferRegistry(skill) {
@@ -46,14 +48,22 @@ function inferRegistry(skill) {
 
 function githubRepo(skill) {
   const url = String(skill.repoUrl || "");
-  const match = url.match(/github\.com\/([^/]+\/[^/#?]+)/i) || url.match(/(?:huggingface\.co|gitlab\.com)\/([^/]+\/[^/#?]+)/i);
+  const match = url.match(/github\.com\/([^/]+\/[^/#?]+)/i);
   return match ? match[1].replace(/\.git$/i, "") : "";
 }
 
 function installSpec(skill) {
+  if (skill.installSpec && String(skill.installSpec).trim()) return String(skill.installSpec).trim();
   const registry = inferRegistry(skill);
   if (registry === "asset") return "asset:" + (skill.registryId || skill.id);
-  const slug = githubRepo(skill) || String(skill.id || "");
+  if (registry !== "github" && skill.registryId) {
+    const rid = String(skill.registryId).trim();
+    if (/^(hf-space|hf-dataset|hf|huggingface|pypi|npm|cargo|comfyui|comfy|blender-ext|blender|godot-asset|mcp|github|gitlab|codeberg|asset):/i.test(rid)) {
+      return rid;
+    }
+    return `${PREFIX[registry] || ""}${rid}`;
+  }
+  const slug = githubRepo(skill) || String(skill.registryId || skill.id || "");
   return `${PREFIX[registry] || ""}${slug}`;
 }
 

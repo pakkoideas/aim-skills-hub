@@ -45,6 +45,8 @@ const REGISTRY_PREFIX = {
   blender: "blender:",
   mcp: "mcp:",
   asset: "asset:",
+  gitlab: "gitlab:",
+  codeberg: "codeberg:",
 };
 const MAX_AGE_MS = 60 * 60 * 1000;
 const DEFAULT_LIMIT = 8;
@@ -95,13 +97,14 @@ function tokenize(value) {
 
 function githubRepo(skill) {
   if (skill?.installSpec) {
-    return String(skill.installSpec).replace(/^(hf|huggingface|pypi|npm|cargo|comfyui|blender|mcp|github|asset):/i, "");
+    return String(skill.installSpec).replace(/^(hf-space|hf-dataset|hf|huggingface|pypi|npm|cargo|comfyui|comfy|blender-ext|blender|godot-asset|mcp|github|gitlab|codeberg|asset):/i, "");
   }
   const url = String(skill?.repoUrl || "");
   const match =
     url.match(/github\.com\/([^/]+\/[^/#?]+)/i) ||
-    url.match(/huggingface\.co\/([^/]+\/[^/#?]+)/i) ||
-    url.match(/gitlab\.com\/([^/]+\/[^/#?]+)/i);
+    url.match(/huggingface\.co\/(?:(?:spaces|datasets)\/)?([^/]+\/[^/#?]+)/i) ||
+    url.match(/gitlab\.com\/([^/]+\/[^/#?]+)/i) ||
+    url.match(/codeberg\.org\/([^/]+\/[^/#?]+)/i);
   if (match) return match[1].replace(/\.git$/i, "");
   return "";
 }

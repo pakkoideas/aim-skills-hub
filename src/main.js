@@ -30,7 +30,7 @@ const RUNTIMES = [
   "audio-dsp",
 ];
 
-const REGISTRIES = ["github", "huggingface", "pypi", "npm", "cargo", "comfyui", "blender", "mcp", "asset"];
+const REGISTRIES = ["github", "huggingface", "pypi", "npm", "cargo", "comfyui", "blender", "mcp", "asset", "gitlab", "codeberg"];
 const REGISTRY_PREFIX = {
   github: "",
   huggingface: "hf:",
@@ -41,6 +41,8 @@ const REGISTRY_PREFIX = {
   blender: "blender:",
   mcp: "mcp:",
   asset: "asset:",
+  gitlab: "gitlab:",
+  codeberg: "codeberg:",
 };
 
 const HUB = "https://pakkoideas.github.io/aim-skills-hub";
@@ -145,13 +147,14 @@ function skillHaystack(skill) {
 
 function githubRepo(skill) {
   if (skill?.installSpec) {
-    return String(skill.installSpec).replace(/^(hf|huggingface|pypi|npm|cargo|comfyui|blender|mcp|github|asset):/i, "");
+    return String(skill.installSpec).replace(/^(hf-space|hf-dataset|hf|huggingface|pypi|npm|cargo|comfyui|comfy|blender-ext|blender|godot-asset|mcp|github|gitlab|codeberg|asset):/i, "");
   }
   const url = String(skill?.repoUrl || "");
   const match =
     url.match(/github\.com\/([^/]+\/[^/#?]+)/i) ||
-    url.match(/huggingface\.co\/([^/]+\/[^/#?]+)/i) ||
-    url.match(/gitlab\.com\/([^/]+\/[^/#?]+)/i);
+    url.match(/huggingface\.co\/(?:(?:spaces|datasets)\/)?([^/]+\/[^/#?]+)/i) ||
+    url.match(/gitlab\.com\/([^/]+\/[^/#?]+)/i) ||
+    url.match(/codeberg\.org\/([^/]+\/[^/#?]+)/i);
   return match ? match[1].replace(/\.git$/i, "") : "";
 }
 
