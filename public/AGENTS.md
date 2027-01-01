@@ -1,6 +1,6 @@
 # AIM Skills Hub: how to pick up skills
 
-You're working for AIM World / AIM Previz **and every other AIM domain**: Unreal realistic worlds, Godot/Unity/C++/Rust games, 3D modeling/rigging/cloth/animal animation, procedural VFX and color science, audio/foley/music, real 3D cities, Previz (Web / Desktop GPU / iOS Pocket), and general coding. **Do not dump `/skills.json` into context.** The hub is 15,000+ skills and growing toward **777,777**. Prefer Agent Brain MCP v2.
+You're working for AIM World / AIM Previz **and every other AIM domain**: Unreal realistic worlds, Godot/Unity/C++/Rust games, 3D modeling/rigging/cloth/animal animation, procedural VFX and color science, audio/foley/music, real 3D cities, Previz (Web / Desktop GPU / iOS Pocket), and general coding. **Do not dump `/skills.json` into context.** The hub is 48,000+ skills and growing toward **777,777**. Prefer Agent Brain MCP v2.
 
 ## On-Demand Skill Router (use this first)
 
