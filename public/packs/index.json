@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "packs": [
     {
       "id": "film-color-looks",
@@ -372,8 +372,8 @@
       "id": "editing-nle",
       "name": "Editing & NLEs",
       "summary": "DaVinci Resolve, Premiere, Final Cut, Kdenlive, OpenTimelineIO, EDL/XML/AAF, silence cuts, and transcript-based editing.",
-      "entryCount": 857,
-      "vendoredSkillCount": 494,
+      "entryCount": 858,
+      "vendoredSkillCount": 495,
       "manifest": "/packs/editing-nle.json",
       "page": "/packs/editing-nle.html",
       "zip": "/packs/editing-nle.zip",
